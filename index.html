@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FF6B00" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>DOMINANT 100 — Cricket Career RPG</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <canvas id="celebration-canvas"></canvas>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-lockup">
+        <h1>DOMINANT 100</h1>
+        <p>The Road to Dominating Domestic Cricket</p>
+      </div>
+      <div class="top-actions">
+        <span id="header-rank" class="rank-pill">Rookie</span>
+      </div>
+    </header>
+
+    <main id="app-main" aria-live="polite"></main>
+  </div>
+
+  <!-- Quest Detail Bottom Sheet -->
+  <div id="quest-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet" id="quest-modal-content"></div>
+  </div>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Main Navigation">
+    <button class="nav-btn active" data-tab="home" aria-label="Home">
+      <span class="nav-icon">🏟️</span>
+      <span>HOME</span>
+    </button>
+    <button class="nav-btn" data-tab="quests" aria-label="Quests">
+      <span class="nav-icon">⚔️</span>
+      <span>QUESTS</span>
+    </button>
+    <button class="nav-btn" data-tab="skills" aria-label="Skills">
+      <span class="nav-icon">📊</span>
+      <span>SKILLS</span>
+    </button>
+    <button class="nav-btn" data-tab="stats" aria-label="Stats">
+      <span class="nav-icon">📈</span>
+      <span>STATS</span>
+    </button>
+    <button class="nav-btn" data-tab="profile" aria-label="Profile">
+      <span class="nav-icon">👤</span>
+      <span>PROFILE</span>
+    </button>
+  </nav>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
