@@ -16,7 +16,39 @@
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>
-  <canvas id="celebration-canvas"></canvas>
+  <!-- Cinematic Opening Screen -->
+  <div id="intro-screen" class="intro-screen" aria-hidden="true">
+    <div class="intro-floodlight"></div>
+    <div class="intro-content">
+      <div class="intro-emblem">
+        <img src="./assets/icon-192.png" alt="DOMINANT 100 Emblem" />
+      </div>
+      <div class="intro-title">DOMINANT 100</div>
+      <div class="intro-sub">THE ROAD TO DOMINATING DOMESTIC CRICKET</div>
+      <div class="intro-bar-track">
+        <div class="intro-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ambient Stadium Embers -->
+  <canvas id="embers-canvas" aria-hidden="true"></canvas>
+
+  <!-- Mastery Celebration Particles -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Level-Up / Rank-Up Fullscreen Overlay -->
+  <div id="levelup-overlay" class="levelup-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="levelup-shockwave"></div>
+    <div class="levelup-card">
+      <div id="lu-icon" class="lu-icon">🏆</div>
+      <div id="lu-kicker" class="lu-kicker">LEVEL UP</div>
+      <div id="lu-title" class="lu-title">LEVEL 2</div>
+      <div id="lu-sub" class="lu-sub">Keep stacking quality reps.</div>
+      <button id="lu-close-btn" class="btn btn-primary btn-full" style="margin-top:18px">CONTINUE</button>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <div class="app-shell">

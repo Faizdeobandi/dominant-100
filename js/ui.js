@@ -102,6 +102,7 @@ export function renderApp(state) {
   const main = document.getElementById('app-main');
   if (!main) return;
 
+  main.classList.remove('tab-view-enter'); void main.offsetWidth; main.classList.add('tab-view-enter');
   if (currentTab === 'home') main.innerHTML = renderHome(state, stats);
   else if (currentTab === 'quests') main.innerHTML = renderQuests(state);
   else if (currentTab === 'skills') main.innerHTML = renderSkills(stats);
@@ -567,12 +568,25 @@ function renderQuestModal(state, questId) {
   document.getElementById('close-modal-btn').onclick = () => closeQuestModal();
 
   container.querySelectorAll('[data-inc]').forEach((btn) => {
-    btn.onclick = () => {
+    btn.onclick = (e) => {
+      const before = getSummaryStats(state);
       const mid = btn.dataset.inc;
       const delta = Number(btn.dataset.delta);
       const res = addQuestProgress(state, questId, mid, delta);
+      triggerHaptic(12);
       playTone(state.profile.soundEnabled, 'tap');
-      if (res.xpGained > 0) showToast(`+${delta} logged · +${res.xpGained} XP`);
+      const rect = btn.getBoundingClientRect();
+      const fx = e.clientX || (rect.left + rect.width / 2);
+      const fy = e.clientY || rect.top;
+      spawnFloatingText(`+${delta}`, fx, fy - 6, '#F5F3EE');
+      if (res.xpGained > 0) {
+        setTimeout(() => spawnFloatingText(`+${res.xpGained} XP`, fx + 22, fy - 24, '#FFB03A'), 80);
+        showToast(`+${delta} logged · +${res.xpGained} XP`);
+      }
+      const after = getSummaryStats(state);
+      if (after.level > before.level) {
+        showLevelUpOverlay('LEVEL UP!', `LEVEL ${after.level}`, `Rank: ${after.rank} · Keep grinding.`, '⚡');
+      }
       renderApp(state);
     };
   });
@@ -633,11 +647,19 @@ function renderQuestModal(state, questId) {
     masterBtn.onclick = () => {
       saveNotes();
       if (!confirm(`Confirm Mastery of Quest #${quest.id}: "${quest.title}"?\n\nOnly confirm if you have honestly achieved the full milestone.`)) return;
+      const before = getSummaryStats(state);
       const res = masterQuest(state, questId);
       if (res) {
+        const after = getSummaryStats(state);
+        triggerHaptic([30, 50, 60]);
         playTone(state.profile.soundEnabled, 'mastery');
         launchOrangeCelebration();
         showToast(`🏆 MASTERED! +100 XP (+1% Career)`);
+        if (after.rank !== before.rank) {
+          showLevelUpOverlay('RANK PROMOTION', after.rank.toUpperCase(), `${after.completedCount}/100 Quests Mastered!`, '👑');
+        } else if (after.level > before.level) {
+          showLevelUpOverlay('LEVEL UP!', `LEVEL ${after.level}`, `Quest #${quest.id} Mastered (+100 XP)`, '🔥');
+        }
         renderApp(state);
       }
     };
@@ -751,4 +773,88 @@ function bindMainEvents(state) {
       renderApp(state);
     };
   }
+}
+
+
+export function triggerHaptic(pattern = 12) {
+  try {
+    if (navigator.vibrate) navigator.vibrate(pattern);
+  } catch (_) {}
+}
+
+export function spawnFloatingText(text, x, y, color = '#FFB03A') {
+  const el = document.createElement('div');
+  el.className = 'floating-pop';
+  el.textContent = text;
+  el.style.left = `${x}px`;
+  el.style.top = `${y}px`;
+  el.style.color = color;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 900);
+}
+
+export function showLevelUpOverlay(kicker, title, subtitle, icon = '🏆') {
+  const overlay = document.getElementById('levelup-overlay');
+  if (!overlay) return;
+  document.getElementById('lu-kicker').textContent = kicker;
+  document.getElementById('lu-title').textContent = title;
+  document.getElementById('lu-sub').textContent = subtitle;
+  document.getElementById('lu-icon').textContent = icon;
+  overlay.classList.add('open');
+  overlay.setAttribute('aria-hidden', 'false');
+  triggerHaptic([25, 40, 40]);
+  launchOrangeCelebration();
+  document.getElementById('lu-close-btn').onclick = () => {
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+  };
+}
+
+export function runIntroSequence() {
+  const intro = document.getElementById('intro-screen');
+  if (!intro) return;
+  setTimeout(() => {
+    intro.classList.add('hidden');
+  }, 1500);
+}
+
+export function initAmbientEmbers() {
+  const canvas = document.getElementById('embers-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const resize = () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  };
+  resize();
+  window.addEventListener('resize', resize);
+
+  const sparks = Array.from({ length: 24 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: 1 + Math.random() * 2,
+    vy: 0.25 + Math.random() * 0.55,
+    vx: (Math.random() - 0.5) * 0.3,
+    alpha: 0.15 + Math.random() * 0.45
+  }));
+
+  function loop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const s of sparks) {
+      s.y -= s.vy;
+      s.x += s.vx;
+      if (s.y < -10) {
+        s.y = canvas.height + 10;
+        s.x = Math.random() * canvas.width;
+      }
+      ctx.globalAlpha = s.alpha;
+      ctx.fillStyle = s.r > 2 ? '#FFB03A' : '#FF6B00';
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
 }

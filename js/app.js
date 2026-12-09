@@ -1,16 +1,20 @@
-// DOMINANT 100 — Application Entry Point & PWA Registration
+// DOMINANT 100 v2 — Application Entry Point & PWA Registration
 import { loadState } from './storage.js';
-import { renderApp, setTab, closeQuestModal } from './ui.js';
+import { renderApp, setTab, closeQuestModal, runIntroSequence, initAmbientEmbers, triggerHaptic } from './ui.js';
 
 const state = loadState();
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Bottom Navigation
+  runIntroSequence();
+  initAmbientEmbers();
+
   document.querySelectorAll('.nav-btn').forEach((btn) => {
-    btn.addEventListener('click', () => setTab(btn.dataset.tab, state));
+    btn.addEventListener('click', () => {
+      triggerHaptic(8);
+      setTab(btn.dataset.tab, state);
+    });
   });
 
-  // Close modal when clicking backdrop
   const modal = document.getElementById('quest-modal');
   if (modal) {
     modal.addEventListener('click', (e) => {
@@ -20,7 +24,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   renderApp(state);
 
-  // Register Service Worker for 100% offline PWA capability
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./service-worker.js').catch((err) => {
