@@ -15,10 +15,10 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Setup Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -36,7 +36,6 @@ jobs:
 
       - name: Set Android Launcher Icons from assets/logo.png
         run: |
-          pip install pillow
           python3 -c '
           import glob
           from PIL import Image
