@@ -1,36 +1,20 @@
 {
-  "name": "DOMINANT 100 \u2014 Cricket Career RPG",
+  "name": "DOMINANT 100",
   "short_name": "DOMINANT 100",
-  "description": "The Road to Dominating Domestic Cricket. Offline-first 100-quest cricket career progression RPG.",
   "start_url": "./index.html",
-  "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0A0B0E",
-  "theme_color": "#FF6B00",
-  "categories": [
-    "sports",
-    "fitness",
-    "games"
-  ],
+  "background_color": "#110D0C",
+  "theme_color": "#121214",
   "icons": [
     {
       "src": "./assets/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
-      "src": "./assets/icon-512.png",
+      "src": "./assets/logo.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./assets/icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "type": "image/png"
     }
   ]
 }

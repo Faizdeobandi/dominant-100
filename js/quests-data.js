@@ -4,42 +4,42 @@ export const CATEGORIES = [
     "id": "batting",
     "name": "Batting",
     "weight": 20,
-    "icon": "\ud83c\udfcf",
+    "icon": "<img src=\"./assets/ui-clean/cat-batting.png\" class=\"cat-asset-icon\" alt=\"\" />",
     "color": "#FF6B00"
   },
   {
     "id": "fast_bowling",
     "name": "Fast Bowling",
     "weight": 25,
-    "icon": "\ud83d\udd25",
+    "icon": "<img src=\"./assets/ui-clean/cat-bowling.png\" class=\"cat-asset-icon\" alt=\"\" />",
     "color": "#FF8C1A"
   },
   {
     "id": "fielding",
     "name": "Fielding",
     "weight": 15,
-    "icon": "\u26a1",
+    "icon": "<img src=\"./assets/ui-clean/cat-fielding.png\" class=\"cat-asset-icon\" alt=\"\" />",
     "color": "#FFB03A"
   },
   {
     "id": "fitness",
     "name": "Fitness & Athleticism",
     "weight": 20,
-    "icon": "\ud83d\udcaa",
+    "icon": "<img src=\"./assets/ui-clean/cat-fitness.png\" class=\"cat-asset-icon\" alt=\"\" />",
     "color": "#FF5500"
   },
   {
     "id": "cricket_iq",
     "name": "Cricket IQ",
     "weight": 10,
-    "icon": "\ud83e\udde0",
+    "icon": "<img src=\"./assets/ui-clean/cat-iq.png\" class=\"cat-asset-icon\" alt=\"\" />",
     "color": "#E67E22"
   },
   {
     "id": "mentality",
     "name": "Mentality & Professionalism",
     "weight": 10,
-    "icon": "\ud83c\udfaf",
+    "icon": "<img src=\"./assets/ui-clean/cat-mentality.png\" class=\"cat-asset-icon\" alt=\"\" />",
     "color": "#F39C12"
   }
 ];

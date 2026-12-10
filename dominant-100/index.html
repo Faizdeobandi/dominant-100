@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DOMINANT 100 — Complete 100-Task Mastery System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'Plus Jakarta Sans', 'sans-serif'] },
+          colors: {
+            obsidian: '#121214',
+            graphite: '#1C1C1F',
+            graphiteLight: '#252529',
+            coral: '#F49A7B',
+            coralSoft: '#E27D6A',
+            burgundy: '#2B1A1F',
+            lavender: '#A5B4FC',
+            bronze: '#C89B7B',
+            emerald: '#34D399'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    body {
+      background-color: #09090B;
+      color: #F4F4F6;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    #splash-screen {
+      animation: splashFadeOut 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.0s forwards;
+    }
+    @keyframes splashFadeOut {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.04); pointer-events: none; visibility: hidden; }
+    }
+    @keyframes logoPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 154, 123, 0.35); }
+      50% { transform: scale(1.05); box-shadow: 0 0 36px 8px rgba(244, 154, 123, 0.22); }
+    }
+    .logo-pulse { animation: logoPulse 2.4s ease-in-out infinite; }
+
+    @keyframes tabEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .tab-view { animation: tabEnter 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes barRise {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+    .bar-animate {
+      transform-origin: bottom;
+      animation: barRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(260%) skewX(-18deg); }
+    }
+    .hero-shimmer::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 45%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.14), transparent);
+      animation: shimmerSweep 4.2s ease-in-out infinite;
+    }
+
+    .hero-editorial-bg {
+      background: linear-gradient(135deg, #E8967B 0%, #8C4848 52%, #24191D 100%);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+    }
+    .pillar-batting-bg {
+      background: linear-gradient(165deg, rgba(165, 180, 252, 0.24) 0%, #232533 100%);
+      border: 1px solid rgba(165, 180, 252, 0.24);
+    }
+    .pillar-bowling-bg {
+      background: linear-gradient(165deg, rgba(244, 154, 123, 0.25) 0%, #2E2023 100%);
+      border: 1px solid rgba(244, 154, 123, 0.24);
+    }
+    .pillar-fielding-bg {
+      background: linear-gradient(165deg, rgba(200, 155, 123, 0.24) 0%, #2B221D 100%);
+      border: 1px solid rgba(200, 155, 123, 0.24);
+    }
+    .bento-card {
+      background: rgba(24, 22, 24, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(244, 154, 123, 0.15);
+      border-radius: 22px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .quest-active-card {
+      background: linear-gradient(135deg, rgba(244, 154, 123, 0.16) 0%, rgba(24, 22, 24, 0.84) 72%);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(244, 154, 123, 0.34);
+      border-radius: 20px;
+      transition: transform 0.18s ease;
+    }
+    .quest-default-card {
+      background: rgba(24, 22, 24, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      border-radius: 20px;
+    }
+    .app-stadium-bg {
+      background-color: #110D0C;
+      background-image:
+        url("./assets/bg-main.png"),
+        radial-gradient(ellipse 85% 32% at 50% -4%, rgba(218, 122, 92, 0.58) 0%, rgba(120, 62, 46, 0.22) 48%, transparent 78%),
+        radial-gradient(circle at 92% 42%, rgba(168, 86, 58, 0.44) 0%, transparent 48%),
+        radial-gradient(circle at 4% 58%, rgba(145, 72, 48, 0.38) 0%, transparent 44%),
+        radial-gradient(circle at 86% 96%, rgba(176, 90, 60, 0.48) 0%, transparent 46%),
+        repeating-linear-gradient(-45deg, transparent 0px, transparent 11px, rgba(244, 154, 123, 0.075) 11px, rgba(244, 154, 123, 0.075) 12px),
+        linear-gradient(180deg, #241815 0%, #120E0D 45%, #17100E 100%);
+      background-size: cover, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+      background-position: center top, center, center, center, center, center, center;
+      background-attachment: fixed;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-shell" class="w-full max-w-[430px] min-h-screen app-stadium-bg relative flex flex-col shadow-[0_0_80px_rgba(0,0,0,0.85)] border-x border-white/[0.06] overflow-hidden">
+
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="fixed inset-0 z-50 max-w-[430px] mx-auto bg-[#110D0C] flex flex-col items-center justify-center">
+      <img src="./assets/logo.svg" alt="DOMINANT 100" class="w-20 h-20 logo-pulse rounded-3xl mb-4" />
+      <div class="text-xl font-bold tracking-widest text-white">DOMINANT 100</div>
+      <div class="text-[11px] text-coral tracking-wider uppercase mt-1">100 Tasks • Percentage Mastery System</div>
+    </div>
+
+    <!-- Top Status Bar -->
+    <div class="px-5 pt-3 pb-1 flex items-center justify-between text-[11px] font-medium text-zinc-400 select-none">
+      <div class="flex items-center gap-2">
+        <img src="./assets/logo.svg" alt="Logo" class="w-5 h-5 rounded-md" />
+        <span class="font-semibold text-zinc-200 tracking-wide">DOMINANT 100</span>
+      </div>
+      <span id="header-mastery-badge" class="text-[10px] text-coral font-semibold bg-coral/10 border border-coral/25 px-2.5 py-0.5 rounded-full">0% MASTERY</span>
+    </div>
+
+    <!-- Main Scrollable Content -->
+    <main id="main-content" class="flex-1 overflow-y-auto no-scrollbar px-5 pt-2 pb-28"></main>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+      <div class="bg-[#26262B]/95 backdrop-blur-md border border-coral/35 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 whitespace-nowrap">
+        <span class="w-2 h-2 rounded-full bg-coral animate-ping"></span>
+        <span id="toast-msg">Updated</span>
+      </div>
+    </div>
+
+    <!-- Task Logger & Percentage Modal -->
+    <div id="logger-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+      <div class="w-full max-w-[398px] bg-[#1A1A1E] border border-white/10 rounded-[26px] p-5 shadow-2xl max-h-[90vh] overflow-y-auto no-scrollbar tab-view">
+        <div class="flex items-start justify-between mb-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="modal-task-num" class="text-[10px] font-mono font-bold text-zinc-400 bg-white/5 px-2 py-0.5 rounded">#001</span>
+              <span id="modal-pillar-tag" class="text-[10px] font-semibold uppercase tracking-widest text-coral bg-coral/10 px-2.5 py-0.5 rounded-full">BATTING</span>
+            </div>
+            <h3 id="modal-quest-title" class="text-base font-semibold text-white mt-2 leading-snug"></h3>
+            <p id="modal-quest-desc" class="text-xs text-zinc-400 mt-0.5"></p>
+          </div>
+          <button onclick="closeLoggerModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-zinc-400 shrink-0">&#10005;</button>
+        </div>
+
+        <!-- Exact Task Percentage Bar -->
+        <div class="bg-[#121214] rounded-2xl p-3.5 border border-white/[0.05] mb-3.5">
+          <div class="flex justify-between items-baseline mb-1.5">
+            <span class="text-xs text-zinc-400">Task Completion</span>
+            <span id="modal-progress-label" class="text-xs font-semibold text-coral">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-zinc-800 rounded-full overflow-hidden">
+            <div id="modal-progress-bar" class="h-full bg-coral rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div id="modal-sub-label" class="text-[10px] text-zinc-500 mt-1.5 text-right"></div>
+        </div>
+
+        <!-- Live Drill Timer -->
+        <div class="bg-[#121214] rounded-2xl p-3 border border-white/[0.05] mb-3.5 flex items-center justify-between">
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-zinc-500">Live Drill Timer</div>
+            <div id="modal-timer-display" class="text-lg font-mono font-semibold text-white mt-0.5">00:00</div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="toggleDrillTimer()" id="modal-timer-btn" class="px-3 py-1.5 rounded-xl bg-coral/15 border border-coral/35 text-coral text-xs font-semibold">Start</button>
+            <button onclick="resetDrillTimer()" class="px-2.5 py-1.5 rounded-xl bg-white/5 text-zinc-400 text-xs">Reset</button>
+          </div>
+        </div>
+
+        <!-- Rep / Unit Counter -->
+        <div class="text-center mb-3.5">
+          <span class="text-[11px] uppercase tracking-wider text-zinc-500">Log Reps / Units</span>
+          <div class="flex items-center justify-center gap-2.5 mt-2">
+            <button onclick="adjustModalDelta(-10)" class="w-10 h-10 rounded-xl bg-[#242429] text-zinc-200 text-xs font-semibold active:scale-90 transition">-10</button>
+            <button onclick="adjustModalDelta(-1)" class="w-9 h-10 rounded-xl bg-[#242429] text-zinc-200 text-xs font-semibold active:scale-90 transition">-1</button>
+            <input id="modal-delta-input" type="number" min="1" value="25" oninput="syncModalInput(this.value)" class="w-20 text-center bg-[#121214] border border-white/10 rounded-xl py-1.5 text-xl font-semibold text-white focus:outline-none focus:border-coral" />
+            <button onclick="adjustModalDelta(1)" class="w-9 h-10 rounded-xl bg-[#242429] text-zinc-200 text-xs font-semibold active:scale-90 transition">+1</button>
+            <button onclick="adjustModalDelta(10)" class="w-10 h-10 rounded-xl bg-[#242429] text-zinc-200 text-xs font-semibold active:scale-90 transition">+10</button>
+          </div>
+          <div class="flex justify-center gap-2 mt-2.5">
+            <button onclick="setModalDelta(10)" class="px-3 py-1 rounded-full bg-white/5 text-[11px] text-zinc-300 hover:bg-coral/20 hover:text-coral">+10</button>
+            <button onclick="setModalDelta(25)" class="px-3 py-1 rounded-full bg-white/5 text-[11px] text-zinc-300 hover:bg-coral/20 hover:text-coral">+25</button>
+            <button onclick="setModalDelta(50)" class="px-3 py-1 rounded-full bg-white/5 text-[11px] text-zinc-300 hover:bg-coral/20 hover:text-coral">+50</button>
+            <button onclick="setModalDelta(100)" class="px-3 py-1 rounded-full bg-white/5 text-[11px] text-zinc-300 hover:bg-coral/20 hover:text-coral">+100</button>
+          </div>
+        </div>
+
+        <input id="modal-note-input" type="text" placeholder="Optional session note..." class="w-full bg-[#121214] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 mb-3.5 focus:outline-none focus:border-coral" />
+
+        <div class="flex gap-2">
+          <button onclick="toggleQuestMastered()" id="modal-master-btn" class="px-4 py-3.5 rounded-full bg-white/5 hover:bg-white/10 text-zinc-300 text-xs font-medium">100% Done</button>
+          <button onclick="commitModalSession()" class="flex-1 py-3.5 rounded-full bg-coral hover:bg-[#f7a88d] text-[#141416] font-semibold text-sm shadow-[0_8px_24px_rgba(244,154,123,0.28)] active:scale-[0.98] transition">Log Progress</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 w-full max-w-[430px] bg-[#14100F]/90 backdrop-blur-xl border-t border-coral/15 px-3 pt-2.5 pb-5 z-40">
+      <div class="grid grid-cols-5 items-center">
+        <button onclick="switchTab('home')" data-nav="home" class="nav-btn flex flex-col items-center gap-1 text-coral transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+          <span class="text-[10px] font-medium">Home</span>
+        </button>
+        <button onclick="switchTab('quests')" data-nav="quests" class="nav-btn flex flex-col items-center gap-1 text-zinc-500 hover:text-zinc-300 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9a5 5 0 0010 0V5H7v7zm10-5h2a2 2 0 012 2v1a3 3 0 01-3 3h-1M7 7H5a2 2 0 00-2 2v1a3 3 0 003 3h1"/></svg>
+          <span class="text-[10px] font-medium">100 Tasks</span>
+        </button>
+        <button onclick="switchTab('skills')" data-nav="skills" class="nav-btn flex flex-col items-center gap-1 text-zinc-500 hover:text-zinc-300 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5l11 11m-13-7l3-3m9 9l3-3M4 9l5-5m6 16l5-5"/></svg>
+          <span class="text-[10px] font-medium">Skills</span>
+        </button>
+        <button onclick="switchTab('stats')" data-nav="stats" class="nav-btn flex flex-col items-center gap-1 text-zinc-500 hover:text-zinc-300 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 20v-6m5 6V9m5 11V5m5 15v-9"/></svg>
+          <span class="text-[10px] font-medium">Stats</span>
+        </button>
+        <button onclick="switchTab('profile')" data-nav="profile" class="nav-btn flex flex-col items-center gap-1 text-zinc-500 hover:text-zinc-300 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12a4 4 0 100-8 4 4 0 000 8zm-7 8a7 7 0 0114 0"/></svg>
+          <span class="text-[10px] font-medium">Profile</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'dominant100_100tasks_v1';
+
+    // Complete 100-Task Mastery Blueprint across all 6 Athletic Pillars:
+    // Batting (20), Bowling (20), Fielding (15), Fitness (20), Cricket IQ (15), Mentality (10) = 100 Tasks
+    const ALL_100_TASKS = [
+      // === 1. BATTING (20 Tasks: #001 - #020) ===
+      { id: 't001', num: 1, pillar: 'Batting', title: 'Balanced Stance & Head Stillness', current: 250, target: 1000, unit: 'reps', desc: 'Eyes level, shoulder-width base, zero head fall on trigger.' },
+      { id: 't002', num: 2, pillar: 'Batting', title: 'Front-Foot Cover Drive Shadow', current: 400, target: 1000, unit: 'reps', desc: 'Lead with front shoulder and high elbow through the line.' },
+      { id: 't003', num: 3, pillar: 'Batting', title: 'Straight Drive Balance Hold', current: 300, target: 1000, unit: 'reps', desc: 'Present full blade face down the ground with locked top wrist.' },
+      { id: 't004', num: 4, pillar: 'Batting', title: 'On-Drive Hip & Wrist Alignment', current: 180, target: 800, unit: 'reps', desc: 'Play inside the line against full middle-leg deliveries.' },
+      { id: 't005', num: 5, pillar: 'Batting', title: 'Forward Defensive Dead-Bat', current: 500, target: 500, unit: 'reps', desc: 'Soft bottom hand, play under the eyes to kill ball pace.' },
+      { id: 't006', num: 6, pillar: 'Batting', title: 'Back-Foot Punch Through Covers', current: 150, target: 800, unit: 'reps', desc: 'Transfer weight onto back hip and punch short-of-length balls.' },
+      { id: 't007', num: 7, pillar: 'Batting', title: 'Back-Foot Defensive Wall', current: 400, target: 400, unit: 'reps', desc: 'Get tall on back foot and ride steep bounce safely.' },
+      { id: 't008', num: 8, pillar: 'Batting', title: 'Square Cut Above Waist Control', current: 120, target: 600, unit: 'reps', desc: 'Free arms on wide short balls and roll wrists downward.' },
+      { id: 't009', num: 9, pillar: 'Batting', title: 'Pull Shot Roll-Wrist Execution', current: 90, target: 600, unit: 'reps', desc: 'Pivot back hip fast and keep pull shot along the carpet.' },
+      { id: 't010', num: 10, pillar: 'Batting', title: 'Leave Outside Off-Stump Discipline', current: 300, target: 300, unit: 'balls', desc: 'Judge fourth-stump channel early and sway inside the line.' },
+      { id: 't011', num: 11, pillar: 'Batting', title: 'Late Cut & Third-Man Dab', current: 80, target: 400, unit: 'reps', desc: 'Wait until ball passes under eyes and open blade late.' },
+      { id: 't012', num: 12, pillar: 'Batting', title: 'Flick Off Pads Through Mid-Wicket', current: 220, target: 600, unit: 'reps', desc: 'Keep head over front toe while whipping straight balls.' },
+      { id: 't013', num: 13, pillar: 'Batting', title: 'Step-Out Down the Track to Spin', current: 60, target: 400, unit: 'reps', desc: 'Use quick footwork to reach pitch of flighted spin.' },
+      { id: 't014', num: 14, pillar: 'Batting', title: 'Conventional Sweep Control', current: 50, target: 400, unit: 'reps', desc: 'Drop back knee low and sweep spin forward of square.' },
+      { id: 't015', num: 15, pillar: 'Batting', title: 'Paddle & Lap Sweep Touch', current: 40, target: 300, unit: 'reps', desc: 'Use bowler pace to deflect fine behind square leg.' },
+      { id: 't016', num: 16, pillar: 'Batting', title: 'Lofted Inside-Out Over Extra Cover', current: 70, target: 400, unit: 'reps', desc: 'Create room subtly and hold shape through lofted follow-through.' },
+      { id: 't017', num: 17, pillar: 'Batting', title: 'Yorker Dig-Out & Blockhole Defense', current: 110, target: 300, unit: 'balls', desc: 'Drop bat vertically fast on toe-crushing yorkers.' },
+      { id: 't018', num: 18, pillar: 'Batting', title: 'Soft-Hand Single Drop & Run', current: 150, target: 300, unit: 'reps', desc: 'Tap into vacant cover/mid-wicket pockets for quick singles.' },
+      { id: 't019', num: 19, pillar: 'Batting', title: 'Top-Hand Only Shadow Mastery', current: 350, target: 500, unit: 'reps', desc: 'Build lead-arm dominance and eliminate bottom-hand slicing.' },
+      { id: 't020', num: 20, pillar: 'Batting', title: '50-Ball Zero-Mistake Net Simulation', current: 20, target: 50, unit: 'balls', desc: 'Match-intensity net session with strict shot selection.' },
+
+      // === 2. FAST BOWLING (20 Tasks: #021 - #040) ===
+      { id: 't021', num: 21, pillar: 'Bowling', title: 'Measured Run-Up Rhythm Marks', current: 60, target: 200, unit: 'runs', desc: 'Hit exact impulse stride without overstepping front crease.' },
+      { id: 't022', num: 22, pillar: 'Bowling', title: 'Continuous-Stride Momentum Transfer', current: 120, target: 500, unit: 'balls', desc: 'Carry linear run-up speed smoothly into release without braking shock.' },
+      { id: 't023', num: 23, pillar: 'Bowling', title: 'Upright Seam Presentation Drill', current: 240, target: 600, unit: 'balls', desc: 'Release with backspin so seam stays vertical down the pitch.' },
+      { id: 't024', num: 24, pillar: 'Bowling', title: 'Top-of-Off Channel Corridor', current: 180, target: 600, unit: 'balls', desc: 'Hit 4th-stump good length cone consistently.' },
+      { id: 't025', num: 25, pillar: 'Bowling', title: 'Outswinger Wrist & Seam Angle', current: 90, target: 400, unit: 'balls', desc: 'Point seam toward first slip and drive through target.' },
+      { id: 't026', num: 26, pillar: 'Bowling', title: 'Inswinger Late Tuck Execution', current: 75, target: 400, unit: 'balls', desc: 'Angle seam toward fine leg with high-arm release.' },
+      { id: 't027', num: 27, pillar: 'Bowling', title: 'Wobble-Seam Cross-Seam Variation', current: 50, target: 300, unit: 'balls', desc: 'Create unpredictable seam movement off good length.' },
+      { id: 't028', num: 28, pillar: 'Bowling', title: 'Toe-Crushing Yorker Accuracy', current: 65, target: 400, unit: 'balls', desc: 'Land ball right at base of middle-and-off stumps.' },
+      { id: 't029', num: 29, pillar: 'Bowling', title: 'Wide-of-Off Death Yorker', current: 40, target: 300, unit: 'balls', desc: 'Nail wide guideline yorker away from batter hitting arc.' },
+      { id: 't030', num: 30, pillar: 'Bowling', title: 'Heavy Shoulder-High Bouncer', current: 55, target: 250, unit: 'balls', desc: 'Bang short length into pitch with strong non-bowling arm pull.' },
+      { id: 't031', num: 31, pillar: 'Bowling', title: 'Back-of-Hand Slower Ball', current: 35, target: 250, unit: 'balls', desc: 'Maintain identical arm speed while rolling fingers over ball.' },
+      { id: 't032', num: 32, pillar: 'Bowling', title: 'Off-Cutter Grip & Snap', current: 70, target: 300, unit: 'balls', desc: 'Pull index and middle fingers down right side of seam.' },
+      { id: 't033', num: 33, pillar: 'Bowling', title: 'Leg-Cutter Variation Control', current: 45, target: 250, unit: 'balls', desc: 'Cut fingers across left side of ball for away grip.' },
+      { id: 't034', num: 34, pillar: 'Bowling', title: 'Round-the-Wicket Angle to Left-Hander', current: 60, target: 300, unit: 'balls', desc: 'Angle in across stumps and straighten down the line.' },
+      { id: 't035', num: 35, pillar: 'Bowling', title: 'Over-the-Wicket Swing to Left-Hander', current: 50, target: 300, unit: 'balls', desc: 'Shape ball across left-hander outside off channel.' },
+      { id: 't036', num: 36, pillar: 'Bowling', title: 'Front-Arm High Pull-Down Drill', current: 200, target: 200, unit: 'reps', desc: 'Prevent falling away at release for extra pace and bounce.' },
+      { id: 't037', num: 37, pillar: 'Bowling', title: 'Hip-Shoulder Separation Band Drill', current: 150, target: 300, unit: 'reps', desc: 'Generate rotational torque between back-foot contact and release.' },
+      { id: 't038', num: 38, pillar: 'Bowling', title: 'Single-Stump Target Knockdown', current: 28, target: 100, unit: 'hits', desc: 'Hit single stump from full run-up in spot-bowling challenge.' },
+      { id: 't039', num: 39, pillar: 'Bowling', title: '6-Over High-Intensity Spell', current: 3, target: 6, unit: 'overs', desc: 'Sustain pace and zero no-balls across a 36-ball spell.' },
+      { id: 't040', num: 40, pillar: 'Bowling', title: 'Death-Over 6-Ball Execution Plan', current: 12, target: 30, unit: 'overs', desc: 'Execute 6 pre-planned variations per over under pressure.' },
+
+      // === 3. FIELDING (15 Tasks: #041 - #055) ===
+      { id: 't041', num: 41, pillar: 'Fielding', title: 'Low Slip Cradle Reflex Catches', current: 180, target: 400, unit: 'catches', desc: 'Stay low until ball passes bat; give with soft fingers.' },
+      { id: 't042', num: 42, pillar: 'Fielding', title: 'High Overhead Boundary Catches', current: 75, target: 200, unit: 'catches', desc: 'Reverse-cup technique with steady eyes under high ball.' },
+      { id: 't043', num: 43, pillar: 'Fielding', title: 'One-Handed Diving Reaction Drills', current: 30, target: 150, unit: 'catches', desc: 'Explosive lateral push-off and soft landing on shoulder.' },
+      { id: 't044', num: 44, pillar: 'Fielding', title: 'Attacking One-Hand Pick-Up & Throw', current: 90, target: 300, unit: 'reps', desc: 'Charge ball cleanly and release flat throw on the run.' },
+      { id: 't045', num: 45, pillar: 'Fielding', title: 'Two-Handed Long Barrier Stop', current: 150, target: 150, unit: 'reps', desc: 'Get body behind ball cleanly on fast outfield.' },
+      { id: 't046', num: 46, pillar: 'Fielding', title: 'Direct-Hit Stump Shy Accuracy', current: 55, target: 200, unit: 'throws', desc: 'Hit single stump from 20m circle edge.' },
+      { id: 't047', num: 47, pillar: 'Fielding', title: 'Flat Rocket Throw From Deep Boundary', current: 60, target: 200, unit: 'throws', desc: 'Crow-hop power throw on one bounce over keeper bails.' },
+      { id: 't048', num: 48, pillar: 'Fielding', title: 'Boundary Rope Relay & Save Drill', current: 25, target: 100, unit: 'reps', desc: 'Slide, flick inside rope, and recover before touching boundary.' },
+      { id: 't049', num: 49, pillar: 'Fielding', title: 'Close-In Short-Leg & Silly Point Reflex', current: 40, target: 150, unit: 'reps', desc: 'Hold brace position and react to deflections off pad/bat.' },
+      { id: 't050', num: 50, pillar: 'Fielding', title: 'Split-Step Anticipation on Bowler Release', current: 200, target: 200, unit: 'reps', desc: 'Time split-step hop just as batter makes contact.' },
+      { id: 't051', num: 51, pillar: 'Fielding', title: 'Weak-Arm Quick Release Drill', current: 45, target: 150, unit: 'throws', desc: 'Build accurate non-dominant hand throws from point/mid-wicket.' },
+      { id: 't052', num: 52, pillar: 'Fielding', title: 'Skier Catch Under Lights / Sun', current: 35, target: 100, unit: 'catches', desc: 'Shield glare and settle balanced beneath swirling ball.' },
+      { id: 't053', num: 53, pillar: 'Fielding', title: 'Stump-Side Run-Out Whip Drill', current: 50, target: 150, unit: 'reps', desc: 'Take throw in front of stumps and break bails in one motion.' },
+      { id: 't054', num: 54, pillar: 'Fielding', title: '30-Yard Chase & Slide Return', current: 20, target: 80, unit: 'sprints', desc: 'Full sprint chase, slide-pick, and spin throw.' },
+      { id: 't055', num: 55, pillar: 'Fielding', title: '100-Catch Clean Streak Challenge', current: 42, target: 100, unit: 'catches', desc: 'Complete 100 consecutive catches without a single drop.' },
+
+      // === 4. PHYSICAL FITNESS (20 Tasks: #056 - #075) ===
+      { id: 't056', num: 56, pillar: 'Fitness', title: 'Anti-Rotation Core Plank Hold', current: 180, target: 180, unit: 'sec', desc: 'Strict hollow-body plank for rotational spine stability.' },
+      { id: 't057', num: 57, pillar: 'Fitness', title: 'Heavy Barbell Deadlift Strength', current: 32, target: 80, unit: 'reps', desc: 'Posterior-chain power for explosive bowling and batting.' },
+      { id: 't058', num: 58, pillar: 'Fitness', title: 'Bulgarian Split Squat Stability', current: 48, target: 120, unit: 'reps', desc: 'Single-leg front-knee strength and hip balance.' },
+      { id: 't059', num: 59, pillar: 'Fitness', title: '20m Between-Wickets Shuttle Sprints', current: 30, target: 100, unit: 'runs', desc: 'Explosive acceleration, low turn, and bat slide.' },
+      { id: 't060', num: 60, pillar: 'Fitness', title: 'Yo-Yo Intermittent Recovery Levels', current: 14, target: 20, unit: 'levels', desc: 'Build repeat-sprint aerobic recovery for long innings/spells.' },
+      { id: 't061', num: 61, pillar: 'Fitness', title: 'Nordic Hamstring Eccentric Curls', current: 24, target: 80, unit: 'reps', desc: 'Bulletproof hamstrings against high-speed sprinting pulls.' },
+      { id: 't062', num: 62, pillar: 'Fitness', title: 'Medicine Ball Rotational Slam', current: 60, target: 200, unit: 'reps', desc: 'Explosive core torque transfer for bat speed and bowling snap.' },
+      { id: 't063', num: 63, pillar: 'Fitness', title: 'Single-Leg Bounds & Ankle Pogo Hops', current: 120, target: 300, unit: 'hops', desc: 'Elastic tendon stiffness for quick footwork and jump impulse.' },
+      { id: 't064', num: 64, pillar: 'Fitness', title: 'Pallof Press Anti-Rotation Hold', current: 60, target: 150, unit: 'reps', desc: 'Resist lateral trunk collapse during delivery stride.' },
+      { id: 't065', num: 65, pillar: 'Fitness', title: 'Side Plank Hip-Abductor Endurance', current: 120, target: 120, unit: 'sec', desc: 'Stabilize pelvis on front-foot landing.' },
+      { id: 't066', num: 66, pillar: 'Fitness', title: 'Rotator Cuff External Rotation Band', current: 90, target: 250, unit: 'reps', desc: 'Protect bowling and throwing shoulder deceleration.' },
+      { id: 't067', num: 67, pillar: 'Fitness', title: 'Copenhagen Adductor Groin Hold', current: 45, target: 120, unit: 'sec', desc: 'Prevent groin strain during wide lunges and bowling strides.' },
+      { id: 't068', num: 68, pillar: 'Fitness', title: 'Explosive Push-Ups & Clap Press', current: 80, target: 200, unit: 'reps', desc: 'Upper-body push speed for clearing boundary ropes.' },
+      { id: 't069', num: 69, pillar: 'Fitness', title: 'Pull-Ups & Scapular Retraction', current: 35, target: 100, unit: 'reps', desc: 'Lat strength for fast bowling arm pull-down.' },
+      { id: 't070', num: 70, pillar: 'Fitness', title: 'Forearm & Wrist Roller Conditioning', current: 15, target: 50, unit: 'sets', desc: 'Grip endurance for heavy bat control and seam snap.' },
+      { id: 't071', num: 71, pillar: 'Fitness', title: 'Hip Mobility 90/90 & Thoracic Twist', current: 10, target: 30, unit: 'sessions', desc: 'Full hip-shoulder separation without lower-back strain.' },
+      { id: 't072', num: 72, pillar: 'Fitness', title: '40m Flying Sprint Speed Repeats', current: 12, target: 40, unit: 'sprints', desc: 'Max top-end runway speed and outfield chasing.' },
+      { id: 't073', num: 73, pillar: 'Fitness', title: 'Single-Leg RDL Balance & Hamstring', current: 40, target: 120, unit: 'reps', desc: 'Unilateral posterior chain control and ankle stability.' },
+      { id: 't074', num: 74, pillar: 'Fitness', title: 'T-Cone Lateral Agility Footwork', current: 25, target: 80, unit: 'sets', desc: 'Rapid side-to-side crease and ring-fielding changes.' },
+      { id: 't075', num: 75, pillar: 'Fitness', title: 'Lean Athletic Bodyweight & Hydration Target', current: 18, target: 30, unit: 'days', desc: 'Hit daily protein, clean nutrition, and 3L hydration target.' },
+
+      // === 5. CRICKET IQ (15 Tasks: #076 - #090) ===
+      { id: 't076', num: 76, pillar: 'Cricket IQ', title: 'Powerplay Field Restriction Gaps Map', current: 7, target: 10, unit: 'drills', desc: 'Identify high-percentage boundary pockets with 2 outer fielders.' },
+      { id: 't077', num: 77, pillar: 'Cricket IQ', title: 'Middle-Overs Strike Rotation Blueprint', current: 5, target: 10, unit: 'drills', desc: 'Minimize dot-ball percentage against spin pairs.' },
+      { id: 't078', num: 78, pillar: 'Cricket IQ', title: 'Death-Over Yorker vs Bouncer Setup', current: 6, target: 10, unit: 'drills', desc: 'Set asymmetrical fields for wide yorker and slower bouncer.' },
+      { id: 't079', num: 79, pillar: 'Cricket IQ', title: 'Pitch Reading: Moisture, Cracks & Bounce', current: 8, target: 10, unit: 'checks', desc: 'Assess first-15-minute seam movement vs dry turn.' },
+      { id: 't080', num: 80, pillar: 'Cricket IQ', title: 'Batter Trigger & Weak-Zone Scouting', current: 4, target: 10, unit: 'studies', desc: 'Spot early across-stump movement or stiff front-foot habits.' },
+      { id: 't081', num: 81, pillar: 'Cricket IQ', title: 'Bowler Release-Point & Grip Cue Reading', current: 5, target: 10, unit: 'drills', desc: 'Pick slower balls and seam orientation out of the hand.' },
+      { id: 't082', num: 82, pillar: 'Cricket IQ', title: 'Chasing Run-Rate Pacing Calculator', current: 10, target: 10, unit: 'scenarios', desc: 'Break 180+ targets into smart 5-over mini-phases.' },
+      { id: 't083', num: 83, pillar: 'Cricket IQ', title: 'Setting 1st-Innings Par Score Strategy', current: 4, target: 10, unit: 'scenarios', desc: 'Preserve wickets in hand for final 6-over launch.' },
+      { id: 't084', num: 84, pillar: 'Cricket IQ', title: 'Left-Right Batting Pair Matchups', current: 6, target: 10, unit: 'drills', desc: 'Force bowlers to constantly adjust lines and field angles.' },
+      { id: 't085', num: 85, pillar: 'Cricket IQ', title: 'Wind Direction & Short-Boundary Tactics', current: 3, target: 10, unit: 'drills', desc: 'Use crosswind for swing and protect shorter square boundary.' },
+      { id: 't086', num: 86, pillar: 'Cricket IQ', title: 'New Ball vs Old Reverse-Swing Management', current: 5, target: 10, unit: 'drills', desc: 'Maintain shiny side cleanly for late-innings reverse swing.' },
+      { id: 't087', num: 87, pillar: 'Cricket IQ', title: 'Calling & Backing-Up Non-Striker Rules', current: 10, target: 10, unit: 'drills', desc: 'Loud early calls ("Yes / No / Wait") and safe backing-up.' },
+      { id: 't088', num: 88, pillar: 'Cricket IQ', title: 'Breaking 50-Run Partnerships Plan', current: 4, target: 10, unit: 'scenarios', desc: 'Dry up easy single pocket and set straighter catching trap.' },
+      { id: 't089', num: 89, pillar: 'Cricket IQ', title: 'Super Over Batting & Bowling Order', current: 3, target: 10, unit: 'scenarios', desc: 'Design exact 6-ball boundary-hitting and yorker defense plans.' },
+      { id: 't090', num: 90, pillar: 'Cricket IQ', title: 'Post-Match Video & Wagon-Wheel Audit', current: 6, target: 15, unit: 'reviews', desc: 'Log dismissal patterns and scoring zones after every match.' },
+
+      // === 6. MENTALITY (10 Tasks: #091 - #100) ===
+      { id: 't091', num: 91, pillar: 'Mentality', title: 'Pre-Ball 4-Second Box Breath Anchor', current: 30, target: 30, unit: 'sessions', desc: 'Reset heart rate and lock focus before bowler starts run-up.' },
+      { id: 't092', num: 92, pillar: 'Mentality', title: 'Switch-On / Switch-Off Between Balls', current: 22, target: 30, unit: 'sessions', desc: 'Relax grip and shoulders between deliveries to save mental energy.' },
+      { id: 't093', num: 93, pillar: 'Mentality', title: 'Next-Ball Neutrality After Boundary/Dot', current: 18, target: 30, unit: 'sessions', desc: 'Erase emotion from previous ball within 5 seconds.' },
+      { id: 't094', num: 94, pillar: 'Mentality', title: '10-Minute Match Visualization Routine', current: 14, target: 30, unit: 'sessions', desc: 'Mentally rehearse crisp middled shots and yorkers before sleep.' },
+      { id: 't095', num: 95, pillar: 'Mentality', title: 'Last-Over 12-Run Chase Composure Drill', current: 8, target: 20, unit: 'drills', desc: 'Stay calm and execute clean swing under maximum scoreboard pressure.' },
+      { id: 't096', num: 96, pillar: 'Mentality', title: 'Bowling Final Over Defense Under Pressure', current: 7, target: 20, unit: 'drills', desc: 'Commit 100% to each delivery plan without second-guessing.' },
+      { id: 't097', num: 97, pillar: 'Mentality', title: 'Bounce-Back Protocol After Dropped Catch', current: 12, target: 20, unit: 'sessions', desc: 'Immediate physical reset and demand the very next ball.' },
+      { id: 't098', num: 98, pillar: 'Mentality', title: 'First-10-Balls Settling Patience Routine', current: 15, target: 25, unit: 'innings', desc: 'Watch ball closely onto bat before expanding strokeplay.' },
+      { id: 't099', num: 99, pillar: 'Mentality', title: 'Positive Self-Talk & Body Language Audit', current: 30, target: 30, unit: 'days', desc: 'Upright shoulders and calm eyes regardless of match score.' },
+      { id: 't100', num: 100, pillar: 'Mentality', title: 'DOMINANT 100 Complete Athlete Assessment', current: 22, target: 100, unit: '%', desc: 'Master all 100 athletic tasks to reach 100% Total Mastery.' }
+    ];
+
+    const DEFAULT_STATE = {
+      athlete: {
+        name: 'Faiz Deobandi',
+        rank: 'Rookie Lv. 2',
+        role: 'Top-Order Batter • Fast-Medium',
+        location: 'Deoband, UP',
+        weightKg: 74,
+        streakDays: 4,
+        trainedHours: 256,
+        todayReps: 152,
+        weeklyBars: [38, 62, 46, 74, 58, 86, 68],
+        weeklyTotalReps: 14200
+      },
+      activeTab: 'home',
+      questFilter: 'All',
+      statusFilter: 'All',
+      searchQuery: '',
+      selectedDay: 17,
+      tasks: ALL_100_TASKS,
+      logs: [
+        { id: 'l1', day: 17, title: 'Forward Defensive Dead-Bat', pillar: 'Batting', amount: 500, unit: 'reps', note: '100% Task Mastered', time: 'Today' },
+        { id: 'l2', day: 17, title: 'Anti-Rotation Core Plank Hold', pillar: 'Fitness', amount: 180, unit: 'sec', note: '100% Task Mastered', time: 'Today' },
+        { id: 'l3', day: 16, title: 'Top-of-Off Channel Corridor', pillar: 'Bowling', amount: 180, unit: 'balls', note: 'Consistent seam angle', time: 'Day 16' }
+      ]
+    };
+
+    let state = loadState(), modalTaskId = null, modalDelta = 25, toastTimer = null, timerInterval = null, timerSeconds = 0;
+
+    function loadState() {
+      try {
+        const s = localStorage.getItem(STORAGE_KEY);
+        if (s) {
+          const p = JSON.parse(s);
+          const mergedTasks = ALL_100_TASKS.map(base => {
+            const saved = (p.tasks || []).find(t => t.id === base.id);
+            return saved ? { ...base, current: Math.min(base.target, saved.current) } : { ...base };
+          });
+          return {
+            ...DEFAULT_STATE,
+            ...p,
+            athlete: { ...DEFAULT_STATE.athlete, ...(p.athlete || {}) },
+            tasks: mergedTasks,
+            logs: p.logs || DEFAULT_STATE.logs
+          };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+    // ====== PERCENTAGE SYSTEM (EXACT 100-TASK MATH) ======
+    // 1. Each task has exact percentage: Math.min(100, Math.round((current / target) * 100))
+    // 2. Overall Mastery % = average percentage across all 100 tasks (and exact count of 100% completed tasks)
+    function getTaskPct(t) {
+      return Math.min(100, Math.round((t.current / t.target) * 100));
+    }
+
+    function getMasteredTasksCount() {
+      return state.tasks.filter(t => t.id !== 't100' && t.current >= t.target).length + (getOverallPctRaw() >= 100 ? 1 : 0);
+    }
+
+    function getOverallPctRaw() {
+      const other99 = state.tasks.filter(t => t.id !== 't100');
+      const sumPct = other99.reduce((acc, t) => acc + Math.min(100, (t.current / t.target) * 100), 0);
+      return Math.round(sumPct / other99.length);
+    }
+
+    function getOverallMasteryPct() {
+      const pct = getOverallPctRaw();
+      const t100 = state.tasks.find(t => t.id === 't100');
+      if (t100) t100.current = pct;
+      return pct;
+    }
+
+    function getPillarStats(pillarName) {
+      const list = state.tasks.filter(t => t.pillar === pillarName);
+      const done = list.filter(t => t.current >= t.target).length;
+      const pct = list.length ? Math.round(list.reduce((acc, t) => acc + Math.min(100, (t.current / t.target) * 100), 0) / list.length) : 0;
+      return { done, total: list.length, pct };
+    }
+
+    function getLevelFromPct() {
+      const pct = getOverallMasteryPct();
+      return Math.max(1, Math.floor(pct / 5) + 1);
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId; saveState(); updateNavStyles(); renderApp();
+      document.getElementById('main-content').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function updateNavStyles() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === state.activeTab;
+        btn.classList.toggle('text-coral', active);
+        btn.classList.toggle('text-zinc-500', !active);
+      });
+      const pct = getOverallMasteryPct();
+      const doneCount = getMasteredTasksCount();
+      const badge = document.getElementById('header-mastery-badge');
+      if (badge) badge.textContent = `${pct}% • ${doneCount}/100 DONE`;
+    }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2'); el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.classList.add('opacity-0', 'translate-y-2'); el.classList.remove('opacity-100', 'translate-y-0'); }, 2200);
+    }
+
+    function formatTimer(sec) { return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }
+    function updateTimerUI() {
+      const disp = document.getElementById('modal-timer-display');
+      const btn = document.getElementById('modal-timer-btn');
+      if (disp) disp.textContent = formatTimer(timerSeconds);
+      if (btn) btn.textContent = timerInterval ? 'Pause' : 'Start';
+    }
+    function toggleDrillTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      else { timerInterval = setInterval(() => { timerSeconds += 1; updateTimerUI(); }, 1000); }
+      updateTimerUI();
+    }
+    function resetDrillTimer() { clearInterval(timerInterval); timerInterval = null; timerSeconds = 0; updateTimerUI(); }
+
+    function recordSession(taskId, amount, note = '', event = null) {
+      if (event) event.stopPropagation();
+      const t = state.tasks.find(item => item.id === taskId);
+      if (!t || t.id === 't100') return;
+      const cleanAmt = Math.max(1, Number(amount) || 1);
+      const wasDone = t.current >= t.target;
+
+      t.current = Math.min(t.target, t.current + cleanAmt);
+      state.athlete.todayReps += cleanAmt;
+      state.athlete.weeklyTotalReps += cleanAmt;
+      state.athlete.rank = `Athlete Lv. ${getLevelFromPct()}`;
+      const dayIdx = (state.selectedDay - 1) % 7;
+      state.athlete.weeklyBars[dayIdx] = Math.min(100, state.athlete.weeklyBars[dayIdx] + 4);
+      if (timerSeconds > 0) state.athlete.trainedHours = Math.round((state.athlete.trainedHours + timerSeconds / 3600) * 10) / 10;
+
+      const nowDone = t.current >= t.target;
+      const newPct = getTaskPct(t);
+      const overallPct = getOverallMasteryPct();
+
+      state.logs.unshift({
+        id: 'log_' + Date.now(), day: state.selectedDay, title: t.title, pillar: t.pillar,
+        amount: cleanAmt, unit: t.unit, note: note || `${newPct}% complete`,
+        time: `Day ${state.selectedDay}`
+      });
+      if (state.logs.length > 40) state.logs.pop();
+      saveState(); updateNavStyles(); renderApp();
+      showToast(!wasDone && nowDone ? `Task #${String(t.num).padStart(3,'0')} 100% Complete! (Overall ${overallPct}%)` : `${t.title}: ${newPct}% (${overallPct}% Total)`);
+    }
+
+    function openLoggerModal(taskId) {
+      const t = state.tasks.find(item => item.id === taskId) || state.tasks[0];
+      if (t.id === 't100') { showToast(`Overall Mastery is ${getOverallMasteryPct()}% across all 100 tasks`); return; }
+      modalTaskId = t.id; modalDelta = Math.max(1, Math.min(25, Math.ceil(t.target * 0.1))); resetDrillTimer();
+      document.getElementById('modal-task-num').textContent = `#${String(t.num).padStart(3, '0')}`;
+      document.getElementById('modal-pillar-tag').textContent = t.pillar.toUpperCase();
+      document.getElementById('modal-quest-title').textContent = t.title;
+      document.getElementById('modal-quest-desc').textContent = t.desc;
+      document.getElementById('modal-note-input').value = '';
+      document.getElementById('modal-master-btn').textContent = t.current >= t.target ? 'Reset 0%' : '100% Done';
+      updateModalPreview(t);
+      const m = document.getElementById('logger-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeLoggerModal() { clearInterval(timerInterval); timerInterval = null; const m = document.getElementById('logger-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function updateModalPreview(t) {
+      const pct = getTaskPct(t);
+      document.getElementById('modal-progress-label').textContent = `${pct}%`;
+      document.getElementById('modal-progress-bar').style.width = `${pct}%`;
+      document.getElementById('modal-sub-label').textContent = `${t.current.toLocaleString()} / ${t.target.toLocaleString()} ${t.unit}`;
+      document.getElementById('modal-delta-input').value = modalDelta;
+    }
+    function syncModalInput(val) { modalDelta = Math.max(1, parseInt(val, 10) || 1); }
+    function adjustModalDelta(step) { modalDelta = Math.max(1, modalDelta + step); const t = state.tasks.find(i => i.id === modalTaskId); if (t) updateModalPreview(t); }
+    function setModalDelta(val) { modalDelta = val; const t = state.tasks.find(i => i.id === modalTaskId); if (t) updateModalPreview(t); }
+
+    function toggleQuestMastered() {
+      const t = state.tasks.find(item => item.id === modalTaskId);
+      if (!t) return;
+      if (t.current < t.target) {
+        t.current = t.target;
+        state.logs.unshift({ id: 'log_' + Date.now(), day: state.selectedDay, title: t.title, pillar: t.pillar, amount: t.target, unit: t.unit, note: '100% Task Completed', time: `Day ${state.selectedDay}` });
+        showToast(`#${String(t.num).padStart(3,'0')} ${t.title} — 100% Complete!`);
+      } else {
+        t.current = 0;
+        showToast(`Reset #${String(t.num).padStart(3,'0')} to 0%`);
+      }
+      saveState(); closeLoggerModal(); updateNavStyles(); renderApp();
+    }
+    function commitModalSession() {
+      const note = document.getElementById('modal-note-input').value.trim();
+      if (modalTaskId) recordSession(modalTaskId, modalDelta, note);
+      closeLoggerModal();
+    }
+
+    function getSegmentedRingSVG(pct, size = 68, stroke = 5.5, segments = 20) {
+      const r = (size - stroke * 2) / 2, cx = size / 2, cy = size / 2;
+      const circ = 2 * Math.PI * r, gap = 3.2, segLen = (circ / segments) - gap;
+      const activeCount = Math.round((Math.min(100, pct) / 100) * segments);
+      let paths = '';
+      for (let i = 0; i < segments; i++) {
+        const angle = (i * (360 / segments)) - 90;
+        const color = i < activeCount ? '#E57A6B' : 'rgba(255,255,255,0.10)';
+        paths += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-dasharray="${segLen} ${circ}" stroke-linecap="round" transform="rotate(${angle} ${cx} ${cy})" />`;
+      }
+      return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${paths}</svg>`;
+    }
+
+    function getRadarChartSVG() {
+      const size = 250, cx = size / 2, cy = size / 2, maxR = 82;
+      const labels = ['Batting', 'Bowling', 'Fielding', 'Fitness', 'Cricket IQ', 'Mentality'];
+      const scores = labels.map(lbl => Math.max(0.18, getPillarStats(lbl).pct / 100));
+      let gridWeb = '', axes = '', labelTags = '';
+      const dataPoints = [];
+      [0.25, 0.5, 0.75, 1].forEach(scale => {
+        const pts = labels.map((_, i) => { const a = (Math.PI * 2 * i) / 6 - Math.PI / 2; return `${cx + Math.cos(a) * maxR * scale},${cy + Math.sin(a) * maxR * scale}`; }).join(' ');
+        gridWeb += `<polygon points="${pts}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" />`;
+      });
+      labels.forEach((lbl, i) => {
+        const a = (Math.PI * 2 * i) / 6 - Math.PI / 2;
+        const pStat = getPillarStats(lbl);
+        axes += `<line x1="${cx}" y1="${cy}" x2="${cx + Math.cos(a) * maxR}" y2="${cy + Math.sin(a) * maxR}" stroke="rgba(255,255,255,0.07)" stroke-width="1" />`;
+        dataPoints.push(`${cx + Math.cos(a) * maxR * scores[i]},${cy + Math.sin(a) * maxR * scores[i]}`);
+        labelTags += `<text x="${cx + Math.cos(a) * (maxR + 26)}" y="${cy + Math.sin(a) * (maxR + 18)}" fill="#E4E4E7" font-size="9.5" font-weight="600" text-anchor="middle" dominant-baseline="middle">${lbl} (${pStat.pct}%)</text>`;
+      });
+      const dots = dataPoints.map(pt => { const [x, y] = pt.split(','); return `<circle cx="${x}" cy="${y}" r="3.5" fill="#F49A7B" stroke="#121214" stroke-width="1.5" />`; }).join('');
+      return `<svg viewBox="0 0 ${size} ${size}" class="w-full max-w-[280px] mx-auto overflow-visible">${gridWeb}${axes}<polygon points="${dataPoints.join(' ')}" fill="rgba(244, 154, 123, 0.24)" stroke="#F49A7B" stroke-width="2" />${dots}${labelTags}</svg>`;
+    }
+
+    function renderHomeScreen() {
+      const overallPct = getOverallMasteryPct();
+      const masteredCount = getMasteredTasksCount();
+      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const bat = getPillarStats('Batting');
+      const bowl = getPillarStats('Bowling');
+      const field = getPillarStats('Fielding');
+      const nextTask = state.tasks.find(t => t.id !== 't100' && t.current < t.target) || state.tasks[0];
+
+      const barsHtml = state.athlete.weeklyBars.map((val, idx) => `<div class="flex-1 flex flex-col items-center gap-2"><div class="w-2.5 h-20 bg-white/[0.06] rounded-full flex items-end overflow-hidden p-[1px]"><div class="w-full bar-animate rounded-full ${idx === 3 || idx === 5 ? 'bg-coral' : 'bg-coral/65'}" style="height:${val}%;animation-delay:${idx*0.05}s"></div></div><span class="text-[9px] text-zinc-500 font-medium">${days[idx]}</span></div>`).join('');
+
+      return `
+        <div class="tab-view space-y-3.5">
+          <header class="flex items-center justify-between pt-1 pb-1">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-coral/40 to-burgundy border border-coral/40 flex items-center justify-center text-coral"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div>
+              <div><h1 class="text-[14px] font-semibold text-white leading-tight">${state.athlete.name}</h1><p class="text-[11px] text-zinc-400 mt-0.5">Athlete Lv. ${getLevelFromPct()} • ${masteredCount}/100 Tasks</p></div>
+            </div>
+            <button onclick="switchTab('quests')" class="px-3 py-1.5 rounded-full bg-graphite border border-coral/25 text-[11px] text-coral font-semibold">${overallPct}%</button>
+          </header>
+
+          <section class="hero-editorial-bg hero-shimmer rounded-[24px] p-5 relative overflow-hidden min-h-[164px] flex flex-col justify-between">
+            <div class="flex justify-between items-start relative z-10">
+              <h2 class="text-[26px] font-bold text-white leading-[1.15] tracking-tight">Your Game.<br/>Your Power.</h2>
+              <span class="px-2.5 py-1 rounded-full bg-black/30 text-[10px] font-semibold text-white border border-white/15">${masteredCount} / 100</span>
+            </div>
+            <div class="mt-4 relative z-10">
+              <div class="flex justify-between text-[11px] font-semibold text-white mb-1">
+                <span>TOTAL 100-TASK MASTERY</span>
+                <span>${overallPct}%</span>
+              </div>
+              <div class="w-full h-1.5 bg-black/35 rounded-full overflow-hidden">
+                <div class="h-full bg-white rounded-full transition-all duration-500" style="width:${overallPct}%"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="grid grid-cols-12 gap-3">
+            <div class="col-span-7 bento-card p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-3"><span class="text-xs font-medium text-zinc-200">This week</span><span class="text-[10px] text-coral font-medium">+12%</span></div>
+              <div class="flex items-end justify-between gap-1.5 pt-1">${barsHtml}</div>
+            </div>
+            <div class="col-span-5 flex flex-col gap-3">
+              <div onclick="switchTab('stats')" class="bento-card p-3.5 flex flex-col items-center justify-center text-center cursor-pointer">
+                <div class="relative flex items-center justify-center">${getSegmentedRingSVG(overallPct, 64, 5, 20)}<span class="absolute text-xs font-semibold text-white">${overallPct}%</span></div>
+                <span class="text-[10px] text-zinc-400 mt-1">100-Task %</span>
+              </div>
+              <div class="bento-card p-3.5 flex flex-col items-center justify-center text-center">
+                <div class="w-7 h-7 rounded-full bg-coral/15 flex items-center justify-center text-coral mb-1"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 2c.2 2.4-.8 4.4-2.3 5.8-1.4 1.3-2.2 2.9-2.2 4.7 0 2.5 2 4.5 4.5 4.5s4.5-2 4.5-4.5c0-3.5-2.2-6.8-4.5-10.5zm-1.5 18c-3.9 0-7-3.1-7-7 0-2.7 1.4-5.2 3.6-6.6-.3 1.2-.2 2.5.4 3.6-.3.9-.5 1.9-.5 3 0 2.8 2.2 5 5 5 .7 0 1.4-.1 2-.4-.9 1.5-2.2 2.4-3.5 2.4z"/></svg></div>
+                <div class="text-xs font-semibold text-white">${state.athlete.streakDays} Days</div><div class="text-[10px] text-zinc-400">Streak</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="grid grid-cols-3 gap-2.5">
+            <button onclick="filterQuestsByPillar('Batting')" class="pillar-batting-bg rounded-[20px] p-3.5 text-left active:scale-95 flex flex-col justify-between min-h-[112px] transition">
+              <div class="flex items-center justify-between">
+                <div class="w-7 h-7 rounded-full bg-lavender/15 border border-lavender/30 flex items-center justify-center text-lavender"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.5 4.5l5 5L8 21H3v-5L14.5 4.5z"/></svg></div>
+                <span class="text-[10px] font-semibold text-lavender">${bat.pct}%</span>
+              </div>
+              <div class="mt-3"><div class="text-[11px] text-zinc-300 font-medium">Batting</div><div class="text-sm font-semibold text-white mt-0.5">${bat.done}<span class="text-zinc-400 font-normal">/${bat.total}</span></div></div>
+            </button>
+            <button onclick="filterQuestsByPillar('Bowling')" class="pillar-bowling-bg rounded-[20px] p-3.5 text-left active:scale-95 flex flex-col justify-between min-h-[112px] transition">
+              <div class="flex items-center justify-between">
+                <div class="w-7 h-7 rounded-full bg-coral/15 border border-coral/30 flex items-center justify-center text-coral"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path stroke-linecap="round" d="M8.5 6.5c2 3 2 8 0 11m7-11c-2 3-2 8 0 11"/></svg></div>
+                <span class="text-[10px] font-semibold text-coral">${bowl.pct}%</span>
+              </div>
+              <div class="mt-3"><div class="text-[11px] text-zinc-300 font-medium">Fast Bowling</div><div class="text-sm font-semibold text-white mt-0.5">${bowl.done}<span class="text-zinc-400 font-normal">/${bowl.total}</span></div></div>
+            </button>
+            <button onclick="filterQuestsByPillar('Fielding')" class="pillar-fielding-bg rounded-[20px] p-3.5 text-left active:scale-95 flex flex-col justify-between min-h-[112px] transition">
+              <div class="flex items-center justify-between">
+                <div class="w-7 h-7 rounded-full bg-bronze/15 border border-bronze/30 flex items-center justify-center text-bronze"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v9m0 0l-3-3m3 3l3-3M5 13a7 7 0 0014 0"/></svg></div>
+                <span class="text-[10px] font-semibold text-bronze">${field.pct}%</span>
+              </div>
+              <div class="mt-3"><div class="text-[11px] text-zinc-300 font-medium">Fielding</div><div class="text-sm font-semibold text-white mt-0.5">${field.done}<span class="text-zinc-400 font-normal">/${field.total}</span></div></div>
+            </button>
+          </section>
+
+          <button onclick="openLoggerModal('${nextTask.id}')" class="w-full py-3.5 rounded-2xl bg-[#1C1C1F] hover:bg-[#252529] border border-white/[0.08] text-white text-xs font-medium tracking-wide active:scale-[0.98] transition">
+            Resume #${String(nextTask.num).padStart(3,'0')}: ${nextTask.title} (${getTaskPct(nextTask)}%)
+          </button>
+        </div>`;
+    }
+    function filterQuestsByPillar(pillar) { state.questFilter = pillar; switchTab('quests'); }
+
+    function renderQuestsScreen() {
+      const overallPct = getOverallMasteryPct();
+      const masteredCount = getMasteredTasksCount();
+      const categories = ['All', 'Batting', 'Bowling', 'Fielding', 'Fitness', 'Cricket IQ', 'Mentality'];
+      const statuses = ['All', 'In Progress', '100% Done'];
+
+      const filteredTasks = state.tasks.filter(t => {
+        const isDone = t.current >= t.target;
+        const matchCat = state.questFilter === 'All' || t.pillar === state.questFilter;
+        const matchStatus = state.statusFilter === 'All' || (state.statusFilter === '100% Done' ? isDone : !isDone);
+        const q = state.searchQuery.toLowerCase();
+        const matchSearch = !q || t.title.toLowerCase().includes(q) || t.pillar.toLowerCase().includes(q) || String(t.num).includes(q);
+        return matchCat && matchStatus && matchSearch;
+      });
+
+      const filterPills = categories.map(cat => {
+        const pPct = cat === 'All' ? overallPct : getPillarStats(cat).pct;
+        return `<button onclick="setQuestFilter('${cat}')" class="px-3.5 py-1.5 rounded-full text-[11px] font-medium whitespace-nowrap transition ${state.questFilter === cat ? 'bg-coral text-[#141416] font-semibold' : 'bg-graphite text-zinc-400 border border-white/[0.06]'}">${cat} (${pPct}%)</button>`;
+      }).join('');
+
+      const statusPills = statuses.map(st => `<button onclick="setStatusFilter('${st}')" class="px-2.5 py-1 rounded-full text-[10px] font-medium ${state.statusFilter === st ? 'bg-white/15 text-white' : 'text-zinc-500 hover:text-zinc-300'}">${st}</button>`).join('');
+
+      const tasksHtml = filteredTasks.map(t => {
+        const pct = getTaskPct(t);
+        const isDone = pct >= 100;
+        const quickStep = Math.max(1, Math.min(25, Math.ceil(t.target * 0.1)));
+        return `
+          <div onclick="openLoggerModal('${t.id}')" class="${isDone ? 'quest-default-card' : 'quest-active-card'} p-3.5 flex items-center justify-between gap-3 cursor-pointer">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <div class="w-9 h-9 rounded-xl ${isDone ? 'bg-emerald/15 text-emerald border border-emerald/30' : 'bg-coral/15 text-coral border border-coral/25'} flex items-center justify-center text-[10px] font-mono font-bold shrink-0">
+                ${String(t.num).padStart(3, '0')}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-[13px] font-medium text-white truncate">${t.title}</h3>
+                  <span class="text-[11px] font-bold ${isDone ? 'text-emerald' : 'text-coral'} shrink-0">${pct}%</span>
+                </div>
+                <p class="text-[10px] text-zinc-400 mt-0.5">${t.pillar} • ${t.current.toLocaleString()}/${t.target.toLocaleString()} ${t.unit}</p>
+                <div class="w-full h-1.5 bg-white/[0.07] rounded-full overflow-hidden mt-2">
+                  <div class="h-full ${isDone ? 'bg-emerald' : 'bg-coral'} rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            </div>
+            ${isDone
+              ? '<span class="w-8 h-8 rounded-full bg-emerald/15 text-emerald flex items-center justify-center shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>'
+              : (t.id === 't100'
+                  ? `<span class="text-[10px] text-zinc-400 font-semibold shrink-0">AUTO</span>`
+                  : `<button onclick="recordSession('${t.id}', ${quickStep}, '', event)" class="px-2.5 py-1.5 rounded-full bg-coral/15 hover:bg-coral hover:text-[#141416] border border-coral/35 text-coral text-[11px] font-semibold shrink-0 active:scale-90 transition">+${quickStep}</button>`)}
+          </div>`;
+      }).join('') || `<div class="bento-card p-6 text-center text-xs text-zinc-400">No tasks match your filter.</div>`;
+
+      return `
+        <div class="tab-view space-y-3.5">
+          <header class="flex items-center justify-between pt-1">
+            <div>
+              <h1 class="text-lg font-semibold text-white tracking-tight">100 Mastery Tasks</h1>
+              <p class="text-[11px] text-zinc-400">${masteredCount} of 100 completed • Overall ${overallPct}%</p>
+            </div>
+            <div class="text-right">
+              <div class="text-lg font-bold text-coral leading-none">${overallPct}%</div>
+              <div class="text-[9px] text-zinc-500 uppercase mt-0.5">Total</div>
+            </div>
+          </header>
+
+          <!-- Overall 100-Task Percentage Bar -->
+          <section class="bento-card p-3.5">
+            <div class="flex justify-between text-[11px] mb-1.5">
+              <span class="text-zinc-300 font-medium">100-Task Mastery Progress</span>
+              <span class="text-coral font-semibold">${masteredCount} / 100 Done (${overallPct}%)</span>
+            </div>
+            <div class="w-full h-2 bg-white/[0.07] rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-coral to-emerald rounded-full transition-all duration-500" style="width:${overallPct}%"></div>
+            </div>
+          </section>
+
+          <input type="text" value="${state.searchQuery}" oninput="setSearchQuery(this.value)" placeholder="Search any of 100 tasks (e.g. Yorker, Cover Drive, #042)..." class="w-full bg-graphite/90 border border-white/[0.08] rounded-2xl px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-coral/50" />
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">${filterPills}</div>
+          <div class="flex items-center justify-between px-1"><span class="text-[10px] text-zinc-500 uppercase tracking-wider">Showing ${filteredTasks.length} Tasks</span><div class="flex items-center gap-1">${statusPills}</div></div>
+          <section class="space-y-2.5">${tasksHtml}</section>
+        </div>`;
+    }
+    function setQuestFilter(cat) { state.questFilter = cat; renderApp(); }
+    function setStatusFilter(st) { state.statusFilter = st; renderApp(); }
+    function setSearchQuery(q) { state.searchQuery = q; renderApp(); }
+
+    function renderSkillsScreen() {
+      const pillarMeta = [
+        { id: 'Batting', focus: 'Front-foot drives, back-foot punch & spin sweep control (20 Tasks)' },
+        { id: 'Bowling', focus: 'Continuous-stride momentum, upright seam & death yorkers (20 Tasks)' },
+        { id: 'Fielding', focus: 'Slip reflexes, direct-hit throws & boundary saves (15 Tasks)' },
+        { id: 'Fitness', focus: 'Deadlift posterior power, anti-rotation core & Yo-Yo recovery (20 Tasks)' },
+        { id: 'Cricket IQ', focus: 'Powerplay gaps, pitch reading & chase pacing (15 Tasks)' },
+        { id: 'Mentality', focus: 'Pre-ball breath anchor, neutrality & pressure composure (10 Tasks)' }
+      ];
+      const pillarCards = pillarMeta.map(p => {
+        const st = getPillarStats(p.id);
+        return `
+          <div onclick="filterQuestsByPillar('${p.id}')" class="bento-card p-4 cursor-pointer hover:border-coral/35">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-semibold text-white">${p.id} (${st.done}/${st.total} Tasks)</span>
+              <span class="text-xs font-bold text-coral">${st.pct}%</span>
+            </div>
+            <p class="text-[11px] text-zinc-400 mb-3">${p.focus}</p>
+            <div class="w-full h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
+              <div class="h-full bg-coral rounded-full transition-all duration-300" style="width: ${st.pct}%"></div>
+            </div>
+          </div>`;
+      }).join('');
+      return `
+        <div class="tab-view space-y-4">
+          <header class="pt-1">
+            <h1 class="text-lg font-semibold text-white tracking-tight">6-Pillar Percentage Breakdown</h1>
+            <p class="text-xs text-zinc-400 mt-0.5">All 100 tasks weighted into 6 athletic pillars</p>
+          </header>
+          <section class="bento-card p-5 flex flex-col items-center">${getRadarChartSVG()}</section>
+          <section class="grid grid-cols-1 gap-2.5">${pillarCards}</section>
+        </div>`;
+    }
+
+    function renderStatsScreen() {
+      const overallPct = getOverallMasteryPct();
+      const masteredCount = getMasteredTasksCount();
+      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const stemBars = state.athlete.weeklyBars.map((val, idx) => `<div class="flex flex-col items-center gap-2 flex-1"><div class="h-24 flex items-end justify-center w-full"><div class="w-[3px] bar-animate rounded-full bg-gradient-to-t from-coral/40 to-coral" style="height:${val}%;animation-delay:${idx*0.05}s"></div></div><span class="text-[9px] text-zinc-500">${days[idx]}</span></div>`).join('');
+      const logItems = state.logs.slice(0, 8).map(l => `<div class="flex items-center justify-between py-2 border-b border-white/[0.05] last:border-none"><div><div class="text-xs font-medium text-white">${l.title}</div><div class="text-[10px] text-zinc-500">${l.pillar} • ${l.note}</div></div><div class="text-right"><div class="text-xs font-semibold text-coral">+${l.amount} ${l.unit}</div><div class="text-[10px] text-zinc-500">${l.time}</div></div></div>`).join('');
+
+      return `
+        <div class="tab-view space-y-3.5">
+          <header class="pt-1"><h1 class="text-lg font-semibold text-white tracking-tight">Performance Metrics</h1></header>
+          <section class="bento-card p-5 flex items-center justify-between gap-4">
+            <div class="relative flex items-center justify-center shrink-0">${getSegmentedRingSVG(overallPct, 112, 8, 25)}<div class="absolute text-center"><div class="text-2xl font-semibold text-white leading-none">${masteredCount}</div><div class="text-[10px] text-zinc-400 mt-1">/ 100</div></div></div>
+            <div class="flex-1 space-y-3">
+              <div><div class="text-2xl font-semibold text-white leading-none">${overallPct}%</div><div class="text-[11px] text-zinc-400 mt-1">100-Task Mastery</div></div>
+              <div><div class="text-base font-semibold text-white leading-none">Level ${getLevelFromPct()}</div><div class="text-[10px] text-zinc-400 mt-0.5">Athletic Rank</div></div>
+              <div class="grid grid-cols-2 gap-2 pt-1 border-t border-white/[0.06]">
+                <div><div class="text-xs font-semibold text-white">${state.athlete.trainedHours}h</div><div class="text-[9px] text-zinc-500">Trained</div></div>
+                <div><div class="text-xs font-semibold text-white">${state.athlete.todayReps}</div><div class="text-[9px] text-zinc-500">Reps Today</div></div>
+              </div>
+            </div>
+          </section>
+          <section class="bento-card p-4">
+            <div class="flex items-baseline justify-between"><span class="text-xs font-medium text-zinc-200">Weekly Training Volume</span><span class="text-xs font-semibold text-white">${state.athlete.weeklyTotalReps.toLocaleString()} Reps</span></div>
+            <div class="text-[10px] text-emerald mt-0.5 mb-3">+12% vs last week</div>
+            <div class="flex items-end justify-between px-2">${stemBars}</div>
+          </section>
+          <section class="bento-card p-4">
+            <div class="flex items-center justify-between mb-2"><span class="text-xs font-medium text-zinc-300">Conditioning Weight</span><span class="text-xs text-zinc-400">${state.athlete.weightKg} kg</span></div>
+            <div class="flex items-center justify-between gap-3">
+              <div class="text-3xl font-light text-white tracking-tight">${state.athlete.weightKg}<span class="text-xs text-zinc-400 ml-1">kg</span></div>
+              <div class="flex gap-2">
+                <button onclick="updateWeight(-0.5)" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-zinc-300">-0.5 kg</button>
+                <button onclick="updateWeight(0.5)" class="px-3 py-1.5 rounded-xl bg-coral/15 border border-coral/30 text-xs text-coral">+0.5 kg</button>
+              </div>
+            </div>
+          </section>
+          <section class="bento-card p-4"><div class="text-xs font-medium text-zinc-200 mb-2">Recent Session Log</div>${logItems}</section>
+        </div>`;
+    }
+    function updateWeight(delta) { state.athlete.weightKg = Math.round((state.athlete.weightKg + delta) * 10) / 10; saveState(); renderApp(); showToast(`Weight: ${state.athlete.weightKg} kg`); }
+
+    function renderProfileScreen() {
+      const overallPct = getOverallMasteryPct();
+      const masteredCount = getMasteredTasksCount();
+      return `
+        <div class="tab-view space-y-4">
+          <header class="pt-1"><h1 class="text-lg font-semibold text-white tracking-tight">Athlete Profile</h1></header>
+          <section class="bento-card p-5 flex items-center gap-4">
+            <img src="./assets/logo.svg" alt="DOMINANT 100" class="w-16 h-16 rounded-2xl shrink-0 border border-coral/30" />
+            <div>
+              <h2 class="text-base font-semibold text-white">${state.athlete.name}</h2>
+              <p class="text-xs text-coral mt-0.5">Athlete Lv. ${getLevelFromPct()} • ${overallPct}% Mastery</p>
+              <p class="text-[11px] text-zinc-400 mt-1">${state.athlete.role}</p>
+              <p class="text-[10px] text-zinc-500 mt-0.5">${state.athlete.location}</p>
+            </div>
+          </section>
+          <section class="grid grid-cols-2 gap-3">
+            <div class="bento-card p-4"><div class="text-[10px] uppercase tracking-wider text-zinc-500">100 Tasks Done</div><div class="text-2xl font-light text-white mt-1">${masteredCount}<span class="text-xs text-zinc-500">/100</span></div></div>
+            <div class="bento-card p-4"><div class="text-[10px] uppercase tracking-wider text-zinc-500">Overall Score</div><div class="text-2xl font-light text-coral mt-1">${overallPct}%</div></div>
+          </section>
+          <section class="bento-card p-4 space-y-2.5">
+            <div class="text-xs font-medium text-zinc-300 mb-1">Training Data & Backup</div>
+            <button onclick="exportBackup()" class="w-full py-3 px-4 rounded-2xl bg-[#141417] hover:bg-white/[0.04] border border-white/[0.06] text-xs text-zinc-200 flex items-center justify-between"><span>Copy Career Backup JSON</span><span class="text-coral text-[11px]">Copy</span></button>
+            <button onclick="importBackupPrompt()" class="w-full py-3 px-4 rounded-2xl bg-[#141417] hover:bg-white/[0.04] border border-white/[0.06] text-xs text-zinc-200 flex items-center justify-between"><span>Restore Backup JSON</span><span class="text-coral text-[11px]">Import</span></button>
+            <button onclick="resetProgress()" class="w-full py-3 px-4 rounded-2xl bg-[#141417] hover:bg-red-500/10 border border-white/[0.06] text-xs text-zinc-400 hover:text-red-400 flex items-center justify-between"><span>Reset 100-Task Progress</span><span class="text-[11px]">Reset</span></button>
+          </section>
+        </div>`;
+    }
+
+    function exportBackup() {
+      const ta = document.createElement('textarea'); ta.value = JSON.stringify(state);
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      showToast('Career JSON copied');
+    }
+    function importBackupPrompt() {
+      const raw = prompt('Paste saved DOMINANT 100 JSON backup:');
+      if (!raw) return;
+      try { state = { ...DEFAULT_STATE, ...JSON.parse(raw) }; saveState(); updateNavStyles(); renderApp(); showToast('Backup restored'); }
+      catch (e) { showToast('Invalid JSON'); }
+    }
+    function resetProgress() { localStorage.removeItem(STORAGE_KEY); state = JSON.parse(JSON.stringify(DEFAULT_STATE)); saveState(); updateNavStyles(); renderApp(); showToast('Progress reset'); }
+
+    function renderApp() {
+      const c = document.getElementById('main-content');
+      if (state.activeTab === 'home') c.innerHTML = renderHomeScreen();
+      else if (state.activeTab === 'quests') c.innerHTML = renderQuestsScreen();
+      else if (state.activeTab === 'skills') c.innerHTML = renderSkillsScreen();
+      else if (state.activeTab === 'stats') c.innerHTML = renderStatsScreen();
+      else if (state.activeTab === 'profile') c.innerHTML = renderProfileScreen();
+    }
+
+    updateNavStyles();
+    renderApp();
+  </script>
+</body>
+</html>

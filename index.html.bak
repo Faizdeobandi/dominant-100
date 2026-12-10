@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DOMINANT 100 — Athletic Performance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'Plus Jakarta Sans', 'sans-serif'] },
+          colors: {
+            obsidian: '#121214', graphite: '#1C1C1F', graphiteLight: '#252529',
+            coral: '#F49A7B', coralSoft: '#E27D6A', burgundy: '#2B1A1F',
+            lavender: '#A5B4FC', bronze: '#C89B7B', emerald: '#34D399'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    body { background-color: #0B0B0D; color: #F4F4F6; font-family: 'Inter', sans-serif; margin: 0; display: flex; justify-content: center; min-height: 100vh; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .hero-editorial-bg { background: linear-gradient(135deg, #E8967B 0%, #8C4848 52%, #24191D 100%); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); }
+    .pillar-batting-bg { background: linear-gradient(165deg, rgba(165, 180, 252, 0.24) 0%, #232533 100%); border: 1px solid rgba(165, 180, 252, 0.22); }
+    .pillar-bowling-bg { background: linear-gradient(165deg, rgba(244, 154, 123, 0.24) 0%, #2E2023 100%); border: 1px solid rgba(244, 154, 123, 0.22); }
+    .pillar-fielding-bg { background: linear-gradient(165deg, rgba(200, 155, 123, 0.24) 0%, #2B221D 100%); border: 1px solid rgba(200, 155, 123, 0.22); }
+    .bento-card { background: rgba(24, 22, 24, 0.74); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(244, 154, 123, 0.14); border-radius: 22px; }
+    .quest-active-card { background: linear-gradient(135deg, rgba(244, 154, 123, 0.18) 0%, rgba(24, 22, 24, 0.78) 70%); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(244, 154, 123, 0.34); border-radius: 20px; }
+    .quest-default-card { background: rgba(24, 22, 24, 0.74); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; }
+    .app-stadium-bg {
+      background-color: #110D0C;
+      background-image:
+        url("./assets/bg-main.png"),
+        radial-gradient(ellipse 85% 32% at 50% -4%, rgba(218, 122, 92, 0.58) 0%, rgba(120, 62, 46, 0.22) 48%, transparent 78%),
+        radial-gradient(circle at 92% 42%, rgba(168, 86, 58, 0.44) 0%, transparent 48%),
+        radial-gradient(circle at 4% 58%, rgba(145, 72, 48, 0.38) 0%, transparent 44%),
+        radial-gradient(circle at 86% 96%, rgba(176, 90, 60, 0.48) 0%, transparent 46%),
+        repeating-linear-gradient(-45deg, transparent 0px, transparent 11px, rgba(244, 154, 123, 0.075) 11px, rgba(244, 154, 123, 0.075) 12px),
+        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(180deg, #241815 0%, #120E0D 45%, #17100E 100%);
+      background-size: cover, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 6px 6px, 100% 100%;
+      background-position: center top, center, center, center, center, center, center, center;
+      background-attachment: fixed;
+    }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .tab-view { animation: fadeSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+  </style>
+</head>
+<body>
+  <div id="app-shell" class="w-full max-w-[430px] min-h-screen app-stadium-bg relative flex flex-col shadow-[0_0_80px_rgba(0,0,0,0.85)] border-x border-white/[0.06]">
+    <div class="px-6 pt-3 pb-1 flex items-center justify-between text-[11px] font-medium text-zinc-400 select-none">
+      <span id="live-clock">9:41</span>
+      <div class="w-20 h-4 bg-black/80 rounded-full border border-white/[0.05]"></div>
+      <div class="flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 text-zinc-300" viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h2V10H2v10zm4 0h2V7H6v13zm4 0h2V4h-2v16zm4 0h2V1h-2v19z"/></svg>
+        <div class="w-5 h-2.5 rounded-[3px] border border-zinc-400 p-[1px] flex items-center"><div class="w-full h-full bg-zinc-200 rounded-[1px]"></div></div>
+      </div>
+    </div>
+    <main id="main-content" class="flex-1 overflow-y-auto no-scrollbar px-5 pt-2 pb-28"></main>
+    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+      <div class="bg-[#26262B]/95 backdrop-blur-md border border-coral/30 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 whitespace-nowrap">
+        <span class="w-2 h-2 rounded-full bg-coral animate-pulse"></span>
+        <span id="toast-msg">Session Logged</span>
+      </div>
+    </div>
+    <div id="logger-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+      <div class="w-full max-w-[398px] bg-[#1A1A1E] border border-white/10 rounded-[26px] p-6 shadow-2xl">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <span id="modal-pillar-tag" class="text-[10px] font-semibold uppercase tracking-widest text-coral bg-coral/10 px-2.5 py-1 rounded-full">BATTING</span>
+            <h3 id="modal-quest-title" class="text-lg font-semibold text-white mt-2 leading-snug">Perfect Batting Stance</h3>
+            <p id="modal-quest-desc" class="text-xs text-zinc-400 mt-1">Hold balanced base & head stillness through 5,000 shadow reps.</p>
+          </div>
+          <button onclick="closeLoggerModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-zinc-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="bg-[#121214] rounded-2xl p-4 border border-white/[0.05] mb-5">
+          <div class="flex justify-between items-baseline mb-2">
+            <span class="text-xs text-zinc-400">Current Progress</span>
+            <span id="modal-progress-label" class="text-sm font-semibold text-coral">250 / 5,000 reps</span>
+          </div>
+          <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+            <div id="modal-progress-bar" class="h-full bg-coral rounded-full transition-all duration-300" style="width: 5%"></div>
+          </div>
+        </div>
+        <div class="text-center mb-5">
+          <span class="text-[11px] uppercase tracking-wider text-zinc-500">Add Session Reps</span>
+          <div class="flex items-center justify-center gap-3 mt-2">
+            <button onclick="adjustModalDelta(-10)" class="w-11 h-11 rounded-2xl bg-[#242429] hover:bg-zinc-700 text-zinc-200 text-xs font-semibold">-10</button>
+            <button onclick="adjustModalDelta(-1)" class="w-10 h-11 rounded-2xl bg-[#242429] hover:bg-zinc-700 text-zinc-200 text-xs font-semibold">-1</button>
+            <div id="modal-delta-display" class="w-24 text-3xl font-light text-white tracking-tight">+25</div>
+            <button onclick="adjustModalDelta(1)" class="w-10 h-11 rounded-2xl bg-[#242429] hover:bg-zinc-700 text-zinc-200 text-xs font-semibold">+1</button>
+            <button onclick="adjustModalDelta(10)" class="w-11 h-11 rounded-2xl bg-[#242429] hover:bg-zinc-700 text-zinc-200 text-xs font-semibold">+10</button>
+          </div>
+          <div class="flex justify-center gap-2 mt-3">
+            <button onclick="setModalDelta(25)" class="px-3 py-1 rounded-full bg-white/5 text-[11px] text-zinc-300 hover:bg-coral/20 hover:text-coral">+25</button>
+            <button onclick="setModalDelta(50)" class="px-3 py-1 rounded-full bg-white/5 text-[11px] text-zinc-300 hover:bg-coral/20 hover:text-coral">+50</button>
+            <button onclick="setModalDelta(100)" class="px-3 py-1 rounded-full bg-white/5 text-[11px] text-zinc-300 hover:bg-coral/20 hover:text-coral">+100</button>
+          </div>
+        </div>
+        <button onclick="commitModalSession()" class="w-full py-3.5 rounded-full bg-coral hover:bg-[#f7a88d] text-[#141416] font-semibold text-sm shadow-[0_8px_24px_rgba(244,154,123,0.28)]">Log Training Session</button>
+      </div>
+    </div>
+    <nav class="fixed bottom-0 w-full max-w-[430px] bg-[#14100F]/85 backdrop-blur-xl border-t border-coral/15 px-3 pt-2.5 pb-5 z-40">
+      <div class="grid grid-cols-5 items-center">
+        <button onclick="switchTab('home')" data-nav="home" class="nav-btn flex flex-col items-center gap-1 text-coral"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg><span class="text-[10px] font-medium">Home</span></button>
+        <button onclick="switchTab('quests')" data-nav="quests" class="nav-btn flex flex-col items-center gap-1 text-zinc-500 hover:text-zinc-300"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9a5 5 0 0010 0V5H7v7zm10-5h2a2 2 0 012 2v1a3 3 0 01-3 3h-1M7 7H5a2 2 0 00-2 2v1a3 3 0 003 3h1"/></svg><span class="text-[10px] font-medium">Quests</span></button>
+        <button onclick="switchTab('skills')" data-nav="skills" class="nav-btn flex flex-col items-center gap-1 text-zinc-500 hover:text-zinc-300"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5l11 11m-13-7l3-3m9 9l3-3M4 9l5-5m6 16l5-5"/></svg><span class="text-[10px] font-medium">Skills</span></button>
+        <button onclick="switchTab('stats')" data-nav="stats" class="nav-btn flex flex-col items-center gap-1 text-zinc-500 hover:text-zinc-300"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 20v-6m5 6V9m5 11V5m5 15v-9"/></svg><span class="text-[10px] font-medium">Stats</span></button>
+        <button onclick="switchTab('profile')" data-nav="profile" class="nav-btn flex flex-col items-center gap-1 text-zinc-500 hover:text-zinc-300"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12a4 4 0 100-8 4 4 0 000 8zm-7 8a7 7 0 0114 0"/></svg><span class="text-[10px] font-medium">Profile</span></button>
+      </div>
+    </nav>
+  </div>
+  <script>
+    const STORAGE_KEY = 'dominant100_editorial_v1';
+    const DEFAULT_STATE = {
+      athlete: {
+        name: 'Faiz Deobandi', rank: 'Rookie Lv. 2', role: 'Top-Order Batter • Fast-Medium',
+        location: 'Deoband, UP', weightKg: 74, streakDays: 4, trainedHours: 256,
+        todayReps: 152, weeklyBars: [38, 62, 46, 74, 58, 86, 68], weeklyTotalReps: 14200
+      },
+      activeTab: 'home', questFilter: 'All', searchQuery: '', selectedDay: 17,
+      pillars: [
+        { id: 'Batting', label: 'Batting', done: 6, total: 20, focus: 'Front-foot balance & late trigger' },
+        { id: 'Bowling', label: 'Fast Bowling', done: 4, total: 25, focus: 'Back-foot brace & seam alignment' },
+        { id: 'Fielding', label: 'Fielding', done: 3, total: 15, focus: 'Low slip cradle & flat throw' },
+        { id: 'Fitness', label: 'Fitness', done: 5, total: 18, focus: 'Yo-Yo recovery & anti-rotation core' },
+        { id: 'Cricket IQ', label: 'Cricket IQ', done: 2, total: 12, focus: 'Powerplay field manipulation' },
+        { id: 'Mentality', label: 'Mentality', done: 2, total: 10, focus: 'Between-ball reset routine' }
+      ],
+      quests: [
+        { id: 'q1', pillar: 'Batting', title: 'Perfect Batting Stance', current: 250, target: 5000, unit: 'reps', duration: '15 min', xp: 10, desc: 'Shadow drive mechanics with zero head fall and high front elbow.' },
+        { id: 'q2', pillar: 'Bowling', title: 'Fast Bowling Rhythm', current: 120, target: 2000, unit: 'deliveries', duration: '25 min', xp: 25, desc: 'Measure run-up impulse stride and hit top-of-off corridor.' },
+        { id: 'q3', pillar: 'Fitness', title: 'Core Plank Hold', current: 180, target: 180, unit: 'sec', duration: '3-Min Hold', xp: 15, mastered: true, desc: 'Strict hollow-body brace for rotational bowling stability.' },
+        { id: 'q4', pillar: 'Fielding', title: 'Reaction Slip Catches', current: 180, target: 500, unit: 'catches', duration: '20 min', xp: 15, desc: 'Soft-hand deflection catches off rebound ramp.' },
+        { id: 'q5', pillar: 'Cricket IQ', title: 'Death-Over Field Blueprints', current: 7, target: 10, unit: 'scenarios', duration: '12 min', xp: 20, desc: 'Map boundary riders for wide yorker vs slower bouncer plans.' },
+        { id: 'q6', pillar: 'Mentality', title: 'Pre-Ball Breath Anchor', current: 30, target: 30, unit: 'sessions', duration: '10 min', xp: 20, mastered: true, desc: '4-second box reset before facing high-pressure deliveries.' }
+      ]
+    };
+
+    let state = loadState(), modalQuestId = null, modalDelta = 25, toastTimer = null;
+
+    function loadState() {
+      try { const s = localStorage.getItem(STORAGE_KEY); if (s) return { ...DEFAULT_STATE, ...JSON.parse(s) }; } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+    function getCompletedQuestsCount() { return Math.min(100, state.pillars.reduce((a, p) => a + p.done, 0)); }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId; saveState(); updateNavStyles(); renderApp();
+      document.getElementById('main-content').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function updateNavStyles() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === state.activeTab;
+        btn.classList.toggle('text-coral', active);
+        btn.classList.toggle('text-zinc-500', !active);
+      });
+    }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2'); el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.classList.add('opacity-0', 'translate-y-2'); el.classList.remove('opacity-100', 'translate-y-0'); }, 2200);
+    }
+
+    function quickAddReps(questId, amount, event) {
+      if (event) event.stopPropagation();
+      const q = state.quests.find(item => item.id === questId);
+      if (!q || q.mastered) return;
+      q.current = Math.min(q.target, q.current + amount);
+      state.athlete.todayReps += amount;
+      state.athlete.weeklyTotalReps += amount;
+      state.athlete.weeklyBars[6] = Math.min(100, state.athlete.weeklyBars[6] + 4);
+      if (q.current >= q.target && !q.mastered) {
+        q.mastered = true;
+        const pillar = state.pillars.find(p => p.id === q.pillar);
+        if (pillar && pillar.done < pillar.total) pillar.done += 1;
+        showToast(`Mastered: ${q.title} (+${q.xp} XP)`);
+      } else { showToast(`+${amount} ${q.unit} logged to ${q.title}`); }
+      saveState(); renderApp();
+    }
+
+    function openLoggerModal(questId) {
+      const q = state.quests.find(item => item.id === questId) || state.quests[0];
+      modalQuestId = q.id; modalDelta = 25;
+      document.getElementById('modal-pillar-tag').textContent = q.pillar.toUpperCase();
+      document.getElementById('modal-quest-title').textContent = q.title;
+      document.getElementById('modal-quest-desc').textContent = q.desc;
+      updateModalPreview(q);
+      const m = document.getElementById('logger-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeLoggerModal() { const m = document.getElementById('logger-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function updateModalPreview(q) {
+      const pct = Math.min(100, Math.round((q.current / q.target) * 100));
+      document.getElementById('modal-progress-label').textContent = `${q.current.toLocaleString()} / ${q.target.toLocaleString()} ${q.unit}`;
+      document.getElementById('modal-progress-bar').style.width = `${pct}%`;
+      document.getElementById('modal-delta-display').textContent = modalDelta >= 0 ? `+${modalDelta}` : `${modalDelta}`;
+    }
+    function adjustModalDelta(step) { modalDelta = Math.max(1, modalDelta + step); const q = state.quests.find(i => i.id === modalQuestId); if (q) updateModalPreview(q); }
+    function setModalDelta(val) { modalDelta = val; const q = state.quests.find(i => i.id === modalQuestId); if (q) updateModalPreview(q); }
+    function commitModalSession() { if (modalQuestId) quickAddReps(modalQuestId, modalDelta); closeLoggerModal(); }
+
+    function getSegmentedRingSVG(pct, size = 68, stroke = 5.5, segments = 20) {
+      const r = (size - stroke * 2) / 2, cx = size / 2, cy = size / 2;
+      const circ = 2 * Math.PI * r, gap = 3.2, segLen = (circ / segments) - gap;
+      const activeCount = Math.round((pct / 100) * segments);
+      let paths = '';
+      for (let i = 0; i < segments; i++) {
+        const angle = (i * (360 / segments)) - 90;
+        const color = i < activeCount ? '#E57A6B' : 'rgba(255,255,255,0.10)';
+        paths += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-dasharray="${segLen} ${circ}" stroke-linecap="round" transform="rotate(${angle} ${cx} ${cy})" />`;
+      }
+      return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${paths}</svg>`;
+    }
+
+    function getRadarChartSVG() {
+      const size = 250, cx = size / 2, cy = size / 2, maxR = 82;
+      const labels = ['Batting', 'Bowling', 'Fielding', 'Fitness', 'Cricket IQ', 'Mentality'];
+      const scores = state.pillars.map(p => Math.max(0.28, p.done / p.total));
+      let gridWeb = '', axes = '', labelTags = '';
+      const dataPoints = [];
+      [0.33, 0.66, 1].forEach(scale => {
+        const pts = labels.map((_, i) => { const a = (Math.PI * 2 * i) / 6 - Math.PI / 2; return `${cx + Math.cos(a) * maxR * scale},${cy + Math.sin(a) * maxR * scale}`; }).join(' ');
+        gridWeb += `<polygon points="${pts}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" />`;
+      });
+      labels.forEach((lbl, i) => {
+        const a = (Math.PI * 2 * i) / 6 - Math.PI / 2;
+        axes += `<line x1="${cx}" y1="${cy}" x2="${cx + Math.cos(a) * maxR}" y2="${cy + Math.sin(a) * maxR}" stroke="rgba(255,255,255,0.07)" stroke-width="1" />`;
+        dataPoints.push(`${cx + Math.cos(a) * maxR * scores[i]},${cy + Math.sin(a) * maxR * scores[i]}`);
+        labelTags += `<text x="${cx + Math.cos(a) * (maxR + 22)}" y="${cy + Math.sin(a) * (maxR + 18)}" fill="#A1A1AA" font-size="10" font-weight="500" text-anchor="middle" dominant-baseline="middle">${lbl}</text>`;
+      });
+      const dots = dataPoints.map(pt => { const [x, y] = pt.split(','); return `<circle cx="${x}" cy="${y}" r="3.5" fill="#F49A7B" stroke="#121214" stroke-width="1.5" />`; }).join('');
+      return `<svg viewBox="0 0 ${size} ${size}" class="w-full max-w-[260px] mx-auto overflow-visible">${gridWeb}${axes}<polygon points="${dataPoints.join(' ')}" fill="rgba(244, 154, 123, 0.22)" stroke="#F49A7B" stroke-width="2" />${dots}${labelTags}</svg>`;
+    }
+    function renderHomeScreen() {
+      const completed = getCompletedQuestsCount(), days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const [batting, bowling, fielding] = state.pillars;
+      const barsHtml = state.athlete.weeklyBars.map((val, idx) => `
+        <div class="flex flex-col items-center gap-2 flex-1">
+          <div class="w-2.5 h-20 bg-white/[0.06] rounded-full flex items-end overflow-hidden p-[1px]">
+            <div class="w-full rounded-full transition-all duration-500 ${idx === 3 || idx === 5 ? 'bg-coral' : 'bg-coral/65'}" style="height: ${val}%"></div>
+          </div>
+          <span class="text-[9px] text-zinc-500 font-medium">${days[idx]}</span>
+        </div>`).join('');
+
+      return `
+        <div class="tab-view space-y-3.5">
+          <header class="flex items-center justify-between pt-1 pb-1">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-coral/40 to-burgundy border border-coral/40 flex items-center justify-center text-coral">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+              </div>
+              <div>
+                <h1 class="text-[14px] font-semibold text-white leading-tight">${state.athlete.name}</h1>
+                <p class="text-[11px] text-zinc-400 mt-0.5">${state.athlete.rank}</p>
+              </div>
+            </div>
+            <button onclick="showToast('Daily Streak Active: ${state.athlete.streakDays} Days')" class="w-9 h-9 rounded-full bg-graphite border border-white/[0.06] flex items-center justify-center relative text-zinc-300">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+              <span class="w-2 h-2 rounded-full bg-coral absolute top-2 right-2.5"></span>
+            </button>
+          </header>
+          <section class="hero-editorial-bg rounded-[24px] p-5 relative overflow-hidden min-h-[164px] flex flex-col justify-between">
+            <h2 class="text-[26px] font-bold text-white leading-[1.15] tracking-tight">Your Game.<br/>Your Power.</h2>
+            <div class="mt-5">
+              <div class="text-[11px] font-bold tracking-wider uppercase text-white">DOMINANT 100</div>
+              <p class="text-[11px] text-white/80 leading-relaxed mt-0.5">Track your cricket mastery with daily and physical routines.</p>
+            </div>
+          </section>
+          <section class="grid grid-cols-12 gap-3">
+            <div class="col-span-7 bento-card p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-3"><span class="text-xs font-medium text-zinc-200">This week</span><span class="text-[10px] text-coral font-medium">+12%</span></div>
+              <div class="flex items-end justify-between gap-1.5 pt-1">${barsHtml}</div>
+            </div>
+            <div class="col-span-5 flex flex-col gap-3">
+              <div class="bento-card p-3.5 flex flex-col items-center justify-center text-center">
+                <div class="relative flex items-center justify-center">${getSegmentedRingSVG(completed, 64, 5, 18)}<span class="absolute text-xs font-semibold text-white">${completed}%</span></div>
+                <span class="text-[10px] text-zinc-400 mt-1">Mastery</span>
+              </div>
+              <div class="bento-card p-3.5 flex flex-col items-center justify-center text-center">
+                <div class="w-7 h-7 rounded-full bg-coral/15 flex items-center justify-center text-coral mb-1"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 2c.2 2.4-.8 4.4-2.3 5.8-1.4 1.3-2.2 2.9-2.2 4.7 0 2.5 2 4.5 4.5 4.5s4.5-2 4.5-4.5c0-3.5-2.2-6.8-4.5-10.5zm-1.5 18c-3.9 0-7-3.1-7-7 0-2.7 1.4-5.2 3.6-6.6-.3 1.2-.2 2.5.4 3.6-.3.9-.5 1.9-.5 3 0 2.8 2.2 5 5 5 .7 0 1.4-.1 2-.4-.9 1.5-2.2 2.4-3.5 2.4z"/></svg></div>
+                <div class="text-xs font-semibold text-white">${state.athlete.streakDays} Days</div>
+                <div class="text-[10px] text-zinc-400">Streak</div>
+              </div>
+            </div>
+          </section>
+          <section class="grid grid-cols-3 gap-2.5">
+            <button onclick="filterQuestsByPillar('Batting')" class="pillar-batting-bg rounded-[20px] p-3.5 text-left active:scale-95 flex flex-col justify-between min-h-[108px]">
+              <div class="w-7 h-7 rounded-full bg-lavender/15 border border-lavender/30 flex items-center justify-center text-lavender"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.5 4.5l5 5L8 21H3v-5L14.5 4.5z"/></svg></div>
+              <div class="mt-4"><div class="text-[11px] text-zinc-300 font-medium">Batting</div><div class="text-sm font-semibold text-white mt-0.5">${batting.done}<span class="text-zinc-400 font-normal">/${batting.total}</span></div></div>
+            </button>
+            <button onclick="filterQuestsByPillar('Bowling')" class="pillar-bowling-bg rounded-[20px] p-3.5 text-left active:scale-95 flex flex-col justify-between min-h-[108px]">
+              <div class="w-7 h-7 rounded-full bg-coral/15 border border-coral/30 flex items-center justify-center text-coral"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path stroke-linecap="round" d="M8.5 6.5c2 3 2 8 0 11m7-11c-2 3-2 8 0 11"/></svg></div>
+              <div class="mt-4"><div class="text-[11px] text-zinc-300 font-medium">Fast Bowling</div><div class="text-sm font-semibold text-white mt-0.5">${bowling.done}<span class="text-zinc-400 font-normal">/${bowling.total}</span></div></div>
+            </button>
+            <button onclick="filterQuestsByPillar('Fielding')" class="pillar-fielding-bg rounded-[20px] p-3.5 text-left active:scale-95 flex flex-col justify-between min-h-[108px]">
+              <div class="w-7 h-7 rounded-full bg-bronze/15 border border-bronze/30 flex items-center justify-center text-bronze"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v9m0 0l-3-3m3 3l3-3M5 13a7 7 0 0014 0"/></svg></div>
+              <div class="mt-4"><div class="text-[11px] text-zinc-300 font-medium">Fielding</div><div class="text-sm font-semibold text-white mt-0.5">${fielding.done}<span class="text-zinc-400 font-normal">/${fielding.total}</span></div></div>
+            </button>
+          </section>
+          <button onclick="openLoggerModal('q1')" class="w-full py-3.5 rounded-2xl bg-[#1C1C1F] hover:bg-[#252529] border border-white/[0.08] text-white text-xs font-medium tracking-wide active:scale-[0.98]">Resume Training Session</button>
+        </div>`;
+    }
+    function filterQuestsByPillar(pillar) { state.questFilter = pillar; switchTab('quests'); }
+
+    function renderQuestsScreen() {
+      const calendarDays = [
+        { d: 31, muted: true }, { d: 1, dots: 1 }, { d: 2, dots: 2 }, { d: 3, dots: 1 }, { d: 4, dots: 3 }, { d: 5, dots: 2 }, { d: 6, dots: 1 },
+        { d: 7, dots: 2 }, { d: 8, dots: 1 }, { d: 9, dots: 2 }, { d: 10, dots: 3 }, { d: 11, dots: 1 }, { d: 12, dots: 2 }, { d: 13, dots: 1 },
+        { d: 14, dots: 3 }, { d: 15, dots: 2 }, { d: 16, dots: 1 }, { d: 17, active: true, dots: 2 }, { d: 18, dots: 1 }, { d: 19, dots: 0 }, { d: 20, dots: 0 },
+        { d: 21, dots: 0 }, { d: 22, dots: 0 }, { d: 23, dots: 0 }, { d: 24, dots: 0 }, { d: 25, dots: 0 }, { d: 26, dots: 0 }, { d: 27, dots: 0 }
+      ];
+      const categories = ['All', 'Batting', 'Bowling', 'Fielding', 'Fitness', 'Cricket IQ', 'Mentality'];
+      const filteredQuests = state.quests.filter(q => state.questFilter === 'All' || q.pillar === state.questFilter);
+      const calGrid = calendarDays.map(item => {
+        const isSelected = state.selectedDay === item.d && !item.muted;
+        const dotRow = item.dots ? `<div class="flex gap-[2px] mt-0.5">${Array(item.dots).fill('<span class="w-1 h-1 rounded-full bg-coral/70"></span>').join('')}</div>` : '<div class="h-1.5"></div>';
+        return `<button onclick="${item.muted ? '' : `selectCalDay(${item.d})`}" class="flex flex-col items-center py-1 rounded-lg ${isSelected ? 'bg-coral text-[#141416] font-bold shadow-[0_4px_14px_rgba(244,154,123,0.4)]' : item.muted ? 'text-zinc-600' : 'text-zinc-300 hover:bg-white/5'}"><span class="text-[11px]">${item.d}</span>${isSelected ? '<div class="h-1.5"></div>' : dotRow}</button>`;
+      }).join('');
+      const filterPills = categories.map(cat => `<button onclick="setQuestFilter('${cat}')" class="px-3.5 py-1.5 rounded-full text-[11px] font-medium whitespace-nowrap ${state.questFilter === cat ? 'bg-coral text-[#141416] font-semibold' : 'bg-graphite text-zinc-400 border border-white/[0.06]'}">${cat}</button>`).join('');
+      const questsHtml = filteredQuests.map(q => `
+        <div onclick="openLoggerModal('${q.id}')" class="${q.mastered ? 'quest-default-card' : 'quest-active-card'} p-4 flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99]">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-10 h-10 rounded-full ${q.mastered ? 'bg-emerald/10 text-emerald border border-emerald/25' : 'bg-coral/15 text-coral border border-coral/25'} flex items-center justify-center shrink-0">
+              ${q.mastered ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>'}
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-[13px] font-medium text-white truncate">${q.title}</h3>
+              <p class="text-[11px] text-zinc-400 mt-0.5">${q.mastered ? `${q.duration} • <span class="text-emerald font-medium">Mastery Verified</span>` : `${q.current.toLocaleString()} / ${q.target.toLocaleString()} ${q.unit} • ${q.duration}`}</p>
+            </div>
+          </div>
+          ${q.mastered ? '<span class="text-emerald shrink-0 pr-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>' : `<button onclick="quickAddReps('${q.id}', 10, event)" class="px-3 py-1.5 rounded-full bg-coral/15 hover:bg-coral hover:text-[#141416] border border-coral/35 text-coral text-[11px] font-semibold shrink-0">+10</button>`}
+        </div>`).join('');
+
+      return `
+        <div class="tab-view space-y-4">
+          <header class="flex items-center justify-between pt-1">
+            <h1 class="text-lg font-semibold text-white tracking-tight">Month activity</h1>
+            <button onclick="openLoggerModal('q1')" class="w-8 h-8 rounded-full bg-graphite border border-white/[0.08] flex items-center justify-center text-zinc-200"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg></button>
+          </header>
+          <section class="bento-card p-4">
+            <div class="grid grid-cols-7 text-center text-[10px] text-zinc-500 font-medium mb-2"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+            <div class="grid grid-cols-7 gap-y-1 text-center">${calGrid}</div>
+            <div class="grid grid-cols-3 gap-2 pt-3.5 mt-3 border-t border-white/[0.06]">
+              <div><div class="text-[10px] text-zinc-500">Duration</div><div class="text-xs font-semibold text-white mt-0.5">4h 32m</div></div>
+              <div><div class="text-[10px] text-zinc-500">Total Volume</div><div class="text-xs font-semibold text-white mt-0.5">1,420 reps</div></div>
+              <div><div class="text-[10px] text-zinc-500">Active Days</div><div class="text-xs font-semibold text-white mt-0.5">14 Active Days</div></div>
+            </div>
+          </section>
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">${filterPills}</div>
+          <section class="space-y-2.5">${questsHtml}</section>
+        </div>`;
+    }
+    function selectCalDay(day) { state.selectedDay = day; renderApp(); }
+    function setQuestFilter(cat) { state.questFilter = cat; renderApp(); }
+    function renderSkillsScreen() {
+      const pillarCards = state.pillars.map(p => {
+        const pct = Math.round((p.done / p.total) * 100);
+        return `<div onclick="filterQuestsByPillar('${p.id}')" class="bento-card p-4 cursor-pointer hover:border-coral/30"><div class="flex items-center justify-between mb-1.5"><span class="text-xs font-semibold text-white">${p.label}</span><span class="text-xs font-semibold text-coral">${p.done}/${p.total}</span></div><p class="text-[11px] text-zinc-400 mb-3">${p.focus}</p><div class="w-full h-1.5 bg-white/[0.06] rounded-full overflow-hidden"><div class="h-full bg-coral rounded-full" style="width: ${pct}%"></div></div></div>`;
+      }).join('');
+      return `<div class="tab-view space-y-4"><header class="pt-1"><h1 class="text-lg font-semibold text-white tracking-tight">Skill Architecture</h1><p class="text-xs text-zinc-400 mt-0.5">6-Pillar cricket mastery distribution</p></header><section class="bento-card p-5 flex flex-col items-center">${getRadarChartSVG()}</section><section class="grid grid-cols-1 gap-2.5">${pillarCards}</section></div>`;
+    }
+
+    function renderStatsScreen() {
+      const completed = getCompletedQuestsCount(), days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const stemBars = state.athlete.weeklyBars.map((val, idx) => `<div class="flex flex-col items-center gap-2 flex-1"><div class="h-24 flex items-end justify-center w-full"><div class="w-[3px] rounded-full bg-gradient-to-t from-coral/40 to-coral" style="height: ${val}%"></div></div><span class="text-[9px] text-zinc-500">${days[idx]}</span></div>`).join('');
+      return `
+        <div class="tab-view space-y-3.5">
+          <header class="pt-1"><h1 class="text-lg font-semibold text-white tracking-tight">Performance Metrics</h1></header>
+          <section class="bento-card p-5 flex items-center justify-between gap-4">
+            <div class="relative flex items-center justify-center shrink-0">${getSegmentedRingSVG(completed, 112, 8, 22)}<div class="absolute text-center"><div class="text-2xl font-semibold text-white leading-none">${completed}</div><div class="text-[10px] text-zinc-400 mt-1">/ 100</div></div></div>
+            <div class="flex-1 space-y-3">
+              <div><div class="text-2xl font-semibold text-white leading-none">${completed}%</div><div class="text-[11px] text-zinc-400 mt-1">Completed Quests</div></div>
+              <div><div class="text-base font-semibold text-white leading-none">6</div><div class="text-[10px] text-zinc-400 mt-0.5">Pillars Tracked</div></div>
+              <div class="grid grid-cols-2 gap-2 pt-1 border-t border-white/[0.06]">
+                <div><div class="text-xs font-semibold text-white">${state.athlete.trainedHours}h</div><div class="text-[9px] text-zinc-500">Trained</div></div>
+                <div><div class="text-xs font-semibold text-white">${state.athlete.todayReps}</div><div class="text-[9px] text-zinc-500">Reps Today</div></div>
+              </div>
+            </div>
+          </section>
+          <section class="bento-card p-4">
+            <div class="flex items-baseline justify-between"><span class="text-xs font-medium text-zinc-200">Weekly Training Volume</span><span class="text-xs font-semibold text-white">${state.athlete.weeklyTotalReps.toLocaleString()} Reps</span></div>
+            <div class="text-[10px] text-emerald mt-0.5 mb-3">+12% vs last week</div>
+            <div class="flex items-end justify-between px-2">${stemBars}</div>
+          </section>
+          <section class="bento-card p-4">
+            <div class="flex items-center justify-between mb-3"><span class="text-xs font-medium text-zinc-200">Milestones Unlocked</span><span class="text-xs text-zinc-500">&rsaquo;</span></div>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="bg-[#141417] border border-white/[0.05] rounded-2xl p-2.5 flex flex-col items-center text-center"><div class="w-9 h-9 rounded-full bg-zinc-800 border border-white/10 flex items-center justify-center text-zinc-200 mb-1.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 2M9 3h6"/></svg></div><span class="text-[10px] text-zinc-300 leading-tight">Early<br/>Grind</span></div>
+              <div class="bg-[#141417] border border-coral/25 rounded-2xl p-2.5 flex flex-col items-center text-center"><div class="w-9 h-9 rounded-full bg-coral/15 border border-coral/35 flex items-center justify-center text-coral mb-1.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M8 21h8m-4-4v4m-5-9a5 5 0 0010 0V5H7v7z"/></svg></div><span class="text-[10px] text-zinc-200 leading-tight">Centurion<br/>Reps</span></div>
+              <div class="bg-[#141417] border border-white/[0.05] rounded-2xl p-2.5 flex flex-col items-center text-center"><div class="w-9 h-9 rounded-full bg-zinc-800 border border-white/10 flex items-center justify-center text-zinc-300 mb-1.5"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 2c.2 2.4-.8 4.4-2.3 5.8-1.4 1.3-2.2 2.9-2.2 4.7 0 2.5 2 4.5 4.5 4.5s4.5-2 4.5-4.5c0-3.5-2.2-6.8-4.5-10.5z"/></svg></div><span class="text-[10px] text-zinc-300 leading-tight">30-Day<br/>Streak</span></div>
+            </div>
+          </section>
+          <section class="bento-card p-4">
+            <div class="flex items-center justify-between mb-2"><span class="text-xs font-medium text-zinc-300">Weight</span><span class="text-xs text-zinc-400">${state.athlete.weightKg} kg</span></div>
+            <div class="flex items-end justify-between gap-4">
+              <div class="text-3xl font-light text-white tracking-tight">${state.athlete.weightKg}<span class="text-xs text-zinc-400 ml-1">kg</span></div>
+              <svg viewBox="0 0 180 48" class="w-44 h-12 overflow-visible"><defs><linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F49A7B" stop-opacity="0.32" /><stop offset="100%" stop-color="#F49A7B" stop-opacity="0" /></linearGradient></defs><path d="M0,36 C30,36 45,22 75,24 C105,26 125,38 150,22 C162,14 172,10 180,8 L180,48 L0,48 Z" fill="url(#sparkFill)" /><path d="M0,36 C30,36 45,22 75,24 C105,26 125,38 150,22 C162,14 172,10 180,8" fill="none" stroke="#F49A7B" stroke-width="2" stroke-linecap="round" /></svg>
+            </div>
+          </section>
+        </div>`;
+    }
+
+    function renderProfileScreen() {
+      return `
+        <div class="tab-view space-y-4">
+          <header class="pt-1"><h1 class="text-lg font-semibold text-white tracking-tight">Athlete Profile</h1></header>
+          <section class="bento-card p-5 flex items-center gap-4">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-coral/40 to-burgundy border border-coral/40 flex items-center justify-center text-coral shrink-0"><svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div>
+            <div>
+              <h2 class="text-base font-semibold text-white">${state.athlete.name}</h2>
+              <p class="text-xs text-coral mt-0.5">${state.athlete.rank}</p>
+              <p class="text-[11px] text-zinc-400 mt-1">${state.athlete.role}</p>
+              <p class="text-[10px] text-zinc-500 mt-0.5">${state.athlete.location}</p>
+            </div>
+          </section>
+          <section class="grid grid-cols-2 gap-3">
+            <div class="bento-card p-4"><div class="text-[10px] uppercase tracking-wider text-zinc-500">Total Mastery</div><div class="text-2xl font-light text-white mt-1">${getCompletedQuestsCount()}<span class="text-xs text-zinc-500">/100</span></div></div>
+            <div class="bento-card p-4"><div class="text-[10px] uppercase tracking-wider text-zinc-500">Active Streak</div><div class="text-2xl font-light text-coral mt-1">${state.athlete.streakDays} <span class="text-xs text-zinc-400">Days</span></div></div>
+          </section>
+          <section class="bento-card p-4 space-y-2.5">
+            <div class="text-xs font-medium text-zinc-300 mb-1">Training Data & Backup</div>
+            <button onclick="exportBackup()" class="w-full py-3 px-4 rounded-2xl bg-[#141417] hover:bg-white/[0.04] border border-white/[0.06] text-xs text-zinc-200 flex items-center justify-between"><span>Copy Career Backup JSON</span><span class="text-coral text-[11px]">Copy</span></button>
+            <button onclick="resetProgress()" class="w-full py-3 px-4 rounded-2xl bg-[#141417] hover:bg-red-500/10 border border-white/[0.06] text-xs text-zinc-400 hover:text-red-400 flex items-center justify-between"><span>Reset Demo Progress</span><span class="text-[11px]">Reset</span></button>
+          </section>
+        </div>`;
+    }
+
+    function exportBackup() {
+      const ta = document.createElement('textarea'); ta.value = JSON.stringify(state);
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      showToast('Career JSON copied to clipboard');
+    }
+    function resetProgress() { state = JSON.parse(JSON.stringify(DEFAULT_STATE)); saveState(); renderApp(); showToast('Progress reset to initial state'); }
+
+    function renderApp() {
+      const c = document.getElementById('main-content');
+      if (state.activeTab === 'home') c.innerHTML = renderHomeScreen();
+      else if (state.activeTab === 'quests') c.innerHTML = renderQuestsScreen();
+      else if (state.activeTab === 'skills') c.innerHTML = renderSkillsScreen();
+      else if (state.activeTab === 'stats') c.innerHTML = renderStatsScreen();
+      else if (state.activeTab === 'profile') c.innerHTML = renderProfileScreen();
+    }
+    updateNavStyles();
+    renderApp();
+  </script>
+</body>
+</html>
