@@ -23,9 +23,14 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install Capacitor & init Android platform
+      - name: Prepare web dist & install Capacitor
         run: |
+          mkdir -p www
+          cp -r index.html manifest.json assets www/ 2>/dev/null || true
           npm install
+
+      - name: Init Android platform & sync web assets
+        run: |
           if [ ! -d "android" ]; then
             npx cap add android
           fi
