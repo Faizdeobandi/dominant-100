@@ -23,22 +23,24 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Prepare web dist & install Capacitor
+      - name: Prepare web bundle in www/ and install Capacitor CLI + Android
         run: |
+          rm -rf www
           mkdir -p www
-          cp -r index.html manifest.json assets www/ 2>/dev/null || true
-          npm install
+          cp index.html manifest.json www/
+          cp -r assets www/assets
+          npm install --no-audit --no-fund
 
-      - name: Init Android platform & sync web assets
+      - name: Add Android platform and sync web assets
         run: |
           if [ ! -d "android" ]; then
-            npx cap add android
+            ./node_modules/.bin/cap add android
           fi
-          npx cap copy android
+          ./node_modules/.bin/cap copy android
 
       - name: Set Android Launcher Icons from assets/logo.png
         run: |
-          pip install pillow
+          pip install -q pillow
           python3 -c '
           import glob
           from PIL import Image

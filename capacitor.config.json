@@ -1,7 +1,7 @@
 {
   "appId": "com.faizdeobandi.dominant100",
   "appName": "DOMINANT 100",
-  "webDir": ".",
+  "webDir": "www",
   "server": {
     "androidScheme": "https"
   }
