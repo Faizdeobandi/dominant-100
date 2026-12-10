@@ -264,7 +264,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'dominant100_100tasks_v1';
+    const STORAGE_KEY = 'dominant100_100tasks_v2';
 
     // Complete 100-Task Mastery Blueprint across all 6 Athletic Pillars:
     // Batting (20), Bowling (20), Fielding (15), Fitness (20), Cricket IQ (15), Mentality (10) = 100 Tasks
@@ -408,6 +408,7 @@
 
     function loadState() {
       try {
+        try { localStorage.removeItem('dominant100_100tasks_v1'); } catch (e) {}
         const s = localStorage.getItem(STORAGE_KEY);
         if (s) {
           const p = JSON.parse(s);
